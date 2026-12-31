@@ -1,0 +1,67 @@
+# Validator rules. Bump `version` on every change: it is stored with each fact
+# (provenance) and is what the Reprocessing experiment compares.
+#
+# v2 (vs. v1, validator-rules.v1.yaml), from the error analysis of the recorded
+# Gemini output (docs/quality.md):
+#   - generic_names: reject descriptions used as names ("threat actor", "ransomware")
+#   - strip_annotations: "System Owner/User Discovery [T1033]" resolves via ATT&CK
+#   - evidence.allow_ellipsis: an elided quote ("A ... B") passes if every part is verbatim
+version: "2"
+
+entity_types: [ThreatActor, Malware, Tool, Vulnerability, Technique, Campaign]
+
+# allowed (subject type -> object type) per relation; keep in sync with common/prompt.py
+relations:
+  USES:
+    - {subject: [ThreatActor, Campaign], object: [Malware, Tool, Technique]}
+    - {subject: [Malware, Tool], object: [Technique]}
+  EXPLOITS:
+    - {subject: [ThreatActor, Campaign, Malware], object: [Vulnerability]}
+  ATTRIBUTED_TO:
+    - {subject: [Campaign, Malware], object: [ThreatActor]}
+  ALIAS_OF:
+    - {subject: [ThreatActor], object: [ThreatActor]}
+    - {subject: [Malware], object: [Malware]}
+
+# evidence quote must appear in the chunk (after whitespace normalisation)
+evidence:
+  verbatim: true
+  case_sensitive: true
+  allow_ellipsis: true       # "A ... B" / "A … B": each fragment verbatim, in order
+
+# try the name without a bracketed suffix and any ATT&CK id in it (T1033, G0007)
+strip_annotations: true
+
+# A name is rejected as `generic_entity` when it is not in ATT&CK and consists only
+# of these words (after normalisation): "Chinese MSS-affiliated actors",
+# "unknown threat actor", "North Korea", "commodity ransomware", "credential stealer".
+# A name with any other word ("Ryuk actors", "Kimsuky") is kept.
+generic_names:
+  ThreatActor: [
+    the, this, a, an, unknown, unidentified, malicious, sophisticated, foreign,
+    cyber, threat, network, exploitation, advanced, persistent, apt, apts,
+    actor, actors, attacker, attackers, adversary, adversaries, hacker, hackers,
+    cybercriminal, cybercriminals, criminal, criminals, group, groups, operators,
+    nation, state, states, sponsored, backed, affiliated, based, government, intelligence,
+    china, chinese, mss, iran, iranian, russia, russian, north, korea, korean, dprk,
+    cisa, fbi,
+  ]
+  Malware: [
+    malware, ransomware, wiper, commodity, sophisticated, malicious, custom,
+    remote, access, trojan, trojans, rat, backdoor, backdoors, implant, loader,
+    web, shell, webshell, dropper, downloader, virus, worm,
+  ]
+  Tool: [
+    tool, tools, software, remote, access, desktop, sharing, webshell, web, shell,
+    credential, stealer, lateral, movement, framework, c2, obfuscation, and,
+    exfiltration, connection, proxies, proxy, destructive, anti, forensic,
+    exploit, kit, frameworks, scanner, utility, utilities,
+  ]
+
+min_confidence: 0.0
+
+# entity types whose names must resolve to an ATT&CK entry (others keep the raw name);
+# e.g. add ThreatActor here for a stricter rule set in the Reprocessing experiment
+require_attack_match: [Technique]
+
+max_name_length: 100

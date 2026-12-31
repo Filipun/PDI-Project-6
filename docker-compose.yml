@@ -1,0 +1,202 @@
+# Whole system: Kafka (KRaft), Neo4j, Redis, mock LLM and the pipeline services.
+#   docker compose up -d --build
+#   docker compose run --rm chunker --limit 10
+#   docker compose up -d --scale extractor=8
+# Settings come from .env (copy .env.example).
+name: pdi-kg
+
+x-python-service: &python-service
+  build:
+    context: .
+    dockerfile: services/Dockerfile
+  restart: unless-stopped          # a crashed worker comes back and gets its messages redelivered
+  # No env_file: containers get only the variables listed here (values from .env
+  # via ${...}), so secrets such as REAL_LLM_API_KEY never reach a container.
+  environment: &python-env
+    KAFKA_BOOTSTRAP: kafka:9092
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    CHUNK_MAX_CHARS: ${CHUNK_MAX_CHARS:-2000}
+    NEO4J_URI: bolt://neo4j:7687
+    NEO4J_PASSWORD: ${NEO4J_PASSWORD:-pdi-password}
+    REDIS_URL: redis://redis:6379/0
+    RULES_PATH: /config/${RULES_FILE:-validator-rules.yaml}   # validator-rules.v1.yaml = baseline
+    ALIAS_INDEX_PATH: /data/aliases/alias_index.json
+  volumes:
+    - ./data:/data:ro
+    - ./config:/config:ro
+  depends_on:
+    kafka-init:
+      condition: service_completed_successfully
+
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    ports:
+      - "9094:9094"                # for scripts on the host: localhost:9094
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_MS: -1     # keep everything: needed for replay / reprocessing
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      CHUNK_PARTITIONS: ${CHUNK_PARTITIONS:-16}   # upper bound on useful extractor replicas
+      FACT_PARTITIONS: ${FACT_PARTITIONS:-4}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        T="/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --replication-factor 1"
+        $$T --topic chunks          --partitions $$CHUNK_PARTITIONS
+        $$T --topic candidate-facts --partitions $$FACT_PARTITIONS
+        $$T --topic facts           --partitions $$FACT_PARTITIONS
+        $$T --topic dlq             --partitions 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
+
+  neo4j:
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"                # browser: http://localhost:7474
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-pdi-password}
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+    volumes:
+      - neo4j-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # stored LLM outputs survive restarts
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  mock-llm:
+    <<: *python-service
+    depends_on: {}
+    command: ["uvicorn", "mock_llm.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    ports:
+      - "8000:8000"                # runtime config: PUT http://localhost:8000/config
+    environment:
+      RECORDINGS_DIR: /recordings
+      MOCK_LATENCY_MS: ${MOCK_LATENCY_MS:-2000}
+      MOCK_LATENCY_JITTER_MS: ${MOCK_LATENCY_JITTER_MS:-500}
+      MOCK_RATE_LIMIT_RPS: ${MOCK_RATE_LIMIT_RPS:-0}
+      MOCK_ERROR_RATE: ${MOCK_ERROR_RATE:-0}
+      MOCK_VARIATION_RATE: ${MOCK_VARIATION_RATE:-0}
+      MOCK_ON_MISS: ${MOCK_ON_MISS:-error}
+    volumes:
+      - ./recordings:/recordings:ro
+
+  extractor:
+    <<: *python-service
+    command: ["python", "-m", "extractor.main"]
+    deploy:
+      replicas: ${EXTRACTOR_REPLICAS:-2}
+    environment:
+      <<: *python-env
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://mock-llm:8000/v1}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}   # names the recordings in recordings/<model>/
+      LLM_API_KEY: ${LLM_API_KEY:-none}          # only the pipeline's key, never REAL_LLM_API_KEY
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-json_object}
+      LLM_RPM: ${LLM_RPM:-0}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-120}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-6}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      USE_OUTPUT_STORE: ${USE_OUTPUT_STORE:-true}
+      PRODUCER_IDEMPOTENCE: ${PRODUCER_IDEMPOTENCE:-true}
+      FAIL_POINT: ${EXTRACTOR_FAIL_POINT:-}
+      FAIL_PROB: ${EXTRACTOR_FAIL_PROB:-0}
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  validator:
+    <<: *python-service
+    command: ["python", "-m", "validator.main"]
+    environment:
+      <<: *python-env
+      PRODUCER_IDEMPOTENCE: ${PRODUCER_IDEMPOTENCE:-true}
+      FAIL_POINT: ${VALIDATOR_FAIL_POINT:-}
+      FAIL_PROB: ${VALIDATOR_FAIL_PROB:-0}
+
+  writer:
+    <<: *python-service
+    command: ["python", "-m", "writer.main"]
+    deploy:
+      replicas: ${WRITER_REPLICAS:-1}
+    environment:
+      <<: *python-env
+      IDEMPOTENT_WRITES: ${IDEMPOTENT_WRITES:-true}
+      NEO4J_CONSTRAINTS: ${NEO4J_CONSTRAINTS:-true}
+      FAIL_POINT: ${WRITER_FAIL_POINT:-}
+      FAIL_PROB: ${WRITER_FAIL_PROB:-0}
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+
+  # one-shot job: docker compose run --rm chunker [--recorded] [--limit N] [--report ID]
+  chunker:
+    <<: *python-service
+    profiles: [jobs]
+    restart: "no"
+    entrypoint: ["python", "-m", "chunker.main"]
+    command: []
+    volumes:
+      - ./data:/data:ro
+      - ./config:/config:ro
+      - ./recordings:/recordings:ro   # for --recorded
+
+  # optional web UI for topics, consumer lag and the DLQ: docker compose --profile tools up -d kafka-ui
+  kafka-ui:
+    image: kafbat/kafka-ui:latest      # Docker Hub (ghcr.io refuses anonymous pulls)
+    profiles: [tools]
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: pdi
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+volumes:
+  kafka-data:
+  neo4j-data:
+  redis-data:

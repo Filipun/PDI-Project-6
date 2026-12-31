@@ -1,0 +1,27 @@
+{
+  "experiment": "quality",
+  "started_at": "2026-12-31T16:36:40+00:00",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "memory_bytes": "17179869184"
+  },
+  "docker": {
+    "version": "28.4.0",
+    "cpus": "10",
+    "memory_bytes": "8218034176"
+  },
+  "git_commit": "9a32565",
+  "llm_model": "gemini-3.5-flash-lite",
+  "args": {
+    "model": "gemini-3.5-flash-lite",
+    "label_reports": 10,
+    "seed": 42
+  },
+  "rulesets": {
+    "v1": "validator-rules.v1.yaml",
+    "v2": "validator-rules.yaml"
+  },
+  "alias_version": "20.1"
+}

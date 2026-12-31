@@ -1,0 +1,9 @@
+reason,count
+validator:generic_entity,716
+validator:unknown_entity,120
+validator:invalid_signature,77
+validator:self_loop,56
+validator:evidence_not_found,16
+validator:invalid_cve,11
+validator:parse_error,5
+validator:unknown_relation,1

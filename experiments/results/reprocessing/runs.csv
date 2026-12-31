@@ -1,0 +1,10 @@
+reports,run_id,strategy,repeat,total_s,llm_calls_during_replay,entities,facts,assertions,direct_edges,report_nodes,same_facts_as_fresh,replay_s,cleanup_s,facts_before_v1,entities_before_v1,missing_vs_fresh,extra_vs_fresh,facts_without_provenance,facts_missing_endpoints,facts_missing_direct_edge,orphan_entities,versions,removed_assertions,removed_facts,removed_direct_edges,removed_entities
+10,20261231-155233-r1-fresh,fresh-ingest-v2,1,13.68,,42,37,40,37,4,True,,,,,,,,,,,,,,,
+10,20261231-155233-r1-rebuild,rebuild,1,11.97,0,42,37,40,37,4,True,9.97,0.0,49,59,0,0,0,0,0,0,2=40,,,,
+10,20261231-155233-r1-in-place,in-place,1,12.86,0,42,37,40,37,7,True,10.56,0.3,49,59,0,0,0,0,0,0,2=40,52,12,12,17
+10,20261231-155233-r2-fresh,fresh-ingest-v2,2,13.84,,42,37,40,37,4,True,,,,,,,,,,,,,,,
+10,20261231-155233-r2-rebuild,rebuild,2,12.53,0,42,37,40,37,4,True,10.53,0.0,49,59,0,0,0,0,0,0,2=40,,,,
+10,20261231-155233-r2-in-place,in-place,2,12.64,0,42,37,40,37,7,True,10.36,0.28,49,59,0,0,0,0,0,0,2=40,52,12,12,17
+10,20261231-155233-r3-fresh,fresh-ingest-v2,3,14.94,,42,37,40,37,4,True,,,,,,,,,,,,,,,
+10,20261231-155233-r3-rebuild,rebuild,3,13.55,0,42,37,40,37,4,True,11.55,0.0,49,59,0,0,0,0,0,0,2=40,,,,
+10,20261231-155233-r3-in-place,in-place,3,13.92,0,42,37,40,37,7,True,11.62,0.3,49,59,0,0,0,0,0,0,2=40,52,12,12,17

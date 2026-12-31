@@ -1,0 +1,7 @@
+type,entities,in_attack
+Technique,190,190
+Malware,179,56
+ThreatActor,105,21
+Tool,74,17
+Vulnerability,54,0
+Campaign,23,1

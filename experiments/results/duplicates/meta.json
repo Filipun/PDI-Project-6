@@ -1,0 +1,57 @@
+{
+  "experiment": "duplicates",
+  "started_at": "2026-12-31T15:32:28+00:00",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "memory_bytes": "17179869184"
+  },
+  "docker": {
+    "version": "28.4.0",
+    "cpus": "10",
+    "memory_bytes": "8218034176"
+  },
+  "git_commit": "9a32565",
+  "llm_model": "gemini-3.5-flash-lite",
+  "args": {
+    "configs": "all_on,no_store,no_merge,all_off",
+    "faults": "none,extractor,writer",
+    "fail_prob": 0.05,
+    "variation": 1.0,
+    "extractors": 4,
+    "latency_ms": 300,
+    "reports": 5,
+    "repeats": 3
+  },
+  "configs": {
+    "all_on": {},
+    "no_store": {
+      "USE_OUTPUT_STORE": "false"
+    },
+    "no_merge": {
+      "IDEMPOTENT_WRITES": "false"
+    },
+    "no_constraints_2writers": {
+      "NEO4J_CONSTRAINTS": "false",
+      "WRITER_REPLICAS": 2
+    },
+    "all_off": {
+      "USE_OUTPUT_STORE": "false",
+      "IDEMPOTENT_WRITES": "false",
+      "NEO4J_CONSTRAINTS": "false"
+    }
+  },
+  "faults": {
+    "none": {},
+    "extractor": {
+      "EXTRACTOR_FAIL_POINT": "after_produce"
+    },
+    "validator": {
+      "VALIDATOR_FAIL_POINT": "after_produce"
+    },
+    "writer": {
+      "WRITER_FAIL_POINT": "after_write"
+    }
+  }
+}

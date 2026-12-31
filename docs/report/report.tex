@@ -1,0 +1,662 @@
+% Technická zpráva k projektu 6 (PDI).
+% Překlad: make report   (nebo: cd docs/report && latexmk -pdf report.tex)
+% Tabulky v generated/ a obrázky v img/ vyrábí `make plots` z experiments/results/.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{caption}
+\captionsetup{skip=5pt}
+\captionsetup[table]{position=top}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{img/}{export/}}
+\usepackage[table]{xcolor}
+\usepackage{float} % před hyperref, jinak se kotvy obrázků a tabulek zdvojí
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,babel,fit,backgrounds,shapes.geometric,calc}
+\setlist{itemsep=1pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.08}
+\addto\captionsczech{\renewcommand{\refname}{Zdroje}}
+\setlength{\emergencystretch}{2em}
+\usepackage{csquotes}
+\usepackage{adjustbox}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\tbd}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% ---------- ÚDAJE K VYPLNĚNÍ ----------
+\newcommand{\skola}{Vysoké učení technické v Brně}
+\newcommand{\fakulta}{Fakulta informačních technologií}
+\newcommand{\logo}{logo.pdf} % soubor v img/; když chybí, vypíše se škola a fakulta
+\newcommand{\predmet}{Prostředí distribuovaných aplikací (PDI)}
+\newcommand{\nazev}{Průběžné plnění znalostního grafu fakty extrahovanými pomocí LLM}
+\newcommand{\podnazev}{Projekt -- zadání číslo 6}
+\newcommand{\autor}{Filip Polomski}
+\newcommand{\login}{xpolom00}
+\newcommand{\akrok}{2026/2027}
+\newcommand{\datum}{31. 12. 2026}
+% --------------------------------------
+
+\hypersetup{pdftitle={\nazev},
+  pdfauthor={\autor},
+  pdfsubject={\predmet}}
+
+\begin{document}
+\sloppy
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+  \begin{center}
+    \IfFileExists{img/\logo}
+    {\includegraphics[width=.8\textwidth]{\logo}}
+    {\Large \skola\\\fakulta}
+    \vfill
+    {\Large \predmet\par}
+    \vspace{12mm}
+    {\Huge\bfseries \nazev\par}
+    \vspace{8mm}
+    {\Large \podnazev\par}
+    \vfill
+    {\large \autor\ (\login)\par}
+    \vspace{10mm}
+    {\large Akademický rok \akrok\par}
+    \vspace{4mm}
+    {\large \datum\par}
+  \end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\begingroup
+\footnotesize
+\tableofcontents
+\endgroup
+
+% =====================================================================
+\section{Problém a výzkumná otázka}
+
+Zprávy o kybernetických hrozbách popisují, které skupiny útočníků používají
+jaký malware, jaké techniky a jaké zranitelnosti zneužívají. Vše je napsáno ve volném textu. Proto velký jazykový model (LLM) z takového textu umí vytáhnout strukturovaná
+fakta ve tvaru \emph{entita -- relace -- entita} (například
+\code{APT28 -USES-> X-Agent}) a uložit je do znalostního grafu, ve kterém se dají
+fakta z mnoha zpráv propojit a dotazovat.
+
+LLM je ale pro takový systém nespolehlivá externí služba: odpovídá v řádu sekund,
+má limit počtu požadavků, občas selže, na stejný vstup nemusí
+odpovědět stejně a část výstupu může být chybná (halucinace, porušení schématu,
+nejednotná jména). Plnění sdíleného grafu z takového zdroje přináší klasické
+problémy distribuovaných systémů: opakované doručení zpráv, souběžné zápisy,
+backpressure (reakce na přehlcení) a přepracování dat po změně pravidel.
+
+\emph{Výzkumná otázka:} Jak navrhnout ingestní pipeline, která z pomalého,
+limitovaného a nedeterministického výstupu LLM vytvoří konzistentní znalostní
+graf bez duplicit?
+
+Odpověď hledáme na funkčním systému a čtyřmi
+experimenty: \emph{Backpressure} (kolik extrakčních workerů má smysl při daném
+limitu LLM), \emph{Duplicates} (které mechanismy jsou nutné pro graf bez
+duplicit při pádech), \emph{Reprocessing} (lze graf spolehlivě přestavět po změně
+validačních pravidel) a \emph{Validation and quality} (o kolik validace
+a normalizace zlepší kvalitu faktů).
+
+% =====================================================================
+\section{Data a model}
+
+\subsection{Korpus a slovník}
+\begin{itemize}
+  \item \textbf{CISA Cybersecurity Advisories}~\cite{cisa}: 177 zpráv
+  (vydané 2018--2026, celkem 4,9 milionu znaků textu), stažené skriptem
+  \code{scripts/data/download\_cisa.py} 23.--29.~12.~2026. Ke každé zprávě je
+  uložen surový HTML, extrahovaný text, zdrojová URL, datum stažení a SHA-256
+  textu (\code{data/corpus/manifest.json}), takže experimenty jdou zopakovat
+  i po změně webu.
+  \item \textbf{MITRE ATT\&CK Enterprise 20.1}~\cite{attack} (STIX~2.1):
+  1783 skupin, softwaru, technik a kampaní s jejich aliasy. Slouží jako
+  slovník povolených jmen a k normalizaci aliasů
+  (\code{Fancy Bear}, \code{Sofacy} $\rightarrow$ \code{APT28}).
+\end{itemize}
+Zprávy se dělí na chunky po odstavcích do 2000 znaků (deterministicky, chunk
+začíná nadpisem): 177 zpráv dává 3124 chunků, medián 15 chunků na zprávu.
+
+\subsection{Volba modelu}
+Při volbě modelu jsem zvolil LLM API: \textbf{Gemini 3.5 Flash Lite}~\cite{gemini} přes
+OpenAI-kompatibilní rozhraní, s pevným promptem (verze \code{v1}), teplotou 0 (pro co nejstabilnější odpovědi)
+a JSON režimem. Limit tedy znamená limit poskytovatele: bezplatná úroveň
+dovoluje jen několik požadavků za minutu a omezený počet za den. Nahrávání
+proto běželo s klientským omezením rychlosti a skončilo na denní kvótě; za
+několik dní se nahrálo 1362 chunků, tj. \textbf{101 kompletních zpráv}. Všechny experimenty
+pracují s těmito 101 zprávami. Zbytek korpusu by šel doplnit stejným příkazem
+(\code{make record} pokračuje, kde skončil).
+
+Systémové experimenty nevolají skutečné API. Odpovědi jsou nahrané
+(\code{recordings/<model>/v1.jsonl}, klíčem je hash promptu) a \textbf{mock LLM}
+je přehrává s nastavitelnou latencí, limitem požadavků, chybovostí a variabilitou výstupu
+(vypuštění faktu, zamíchání, změna confidence). Experimenty jsou tak levné,
+rychlé a opakovatelné a přitom pracují se skutečným výstupem modelu včetně
+jeho chyb.
+
+% =====================================================================
+\section{Architektura systému}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=6mm and 6mm,
+  svc/.style={draw, rounded corners=2pt, fill=blue!6, minimum height=9mm, minimum width=15mm, align=center},
+  store/.style={draw, fill=gray!10, cylinder, shape border rotate=90, aspect=.22, minimum height=9mm, minimum width=14mm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  dl/.style={-{Stealth[length=2mm]}, dashed, red!60!black},
+  topic/.style={midway, above, align=center, font=\footnotesize, inner sep=2pt},
+  tname/.style={font=\footnotesize\ttfamily\bfseries, text=orange!70!black}]
+  % hlavní tok zleva doprava; témata Kafky jsou popisky šipek
+  \node[store] (corpus) {korpus\\177 zpráv};
+  \node[svc, right=6mm of corpus] (chunker) {chunker};
+  \node[svc, right=19mm of chunker] (ext) {extraktor\\$\times N$};
+  \node[svc, right=27mm of ext] (val) {validátor\\+ normalizace};
+  \node[svc, right=16mm of val] (writer) {writer\\(\code{MERGE})};
+  % služby a úložiště kolem
+  \node[svc, above=16mm of ext, xshift=17mm] (llm) {LLM\\(mock / Gemini)};
+  \node[store, above=16mm of ext, xshift=-17mm] (redis) {Redis\\výstupy LLM};
+  \node[store, above=16mm of val, xshift=14mm] (alias) {ATT\&CK aliasy,\\pravidla v1/v2};
+  \node[store, below=9mm of writer] (neo) {Neo4j\\(graf)};
+  \node[draw, fill=red!8, rounded corners=2pt, minimum height=8mm, align=center, font=\footnotesize,
+        below=14mm of $(ext)!.5!(val)$] (dlq) {dead-letter queue\\(zpráva + důvod)};
+  % šipky
+  \draw[arr] (corpus) -- (chunker);
+  \draw[arr] (chunker) -- node[topic] {\textcolor{orange!70!black}{\ttfamily\bfseries chunks}\\16 partic} (ext);
+  \draw[arr] (ext) -- node[topic] {\textcolor{orange!70!black}{\ttfamily\bfseries candidate-facts}\\4 partice} (val);
+  \draw[arr] (val) -- node[topic] {\textcolor{orange!70!black}{\ttfamily\bfseries facts}\\4 partice} (writer);
+  \draw[arr] (writer) -- (neo);
+  \draw[arr, <->] (ext.north east) -- node[pos=.7, right, font=\footnotesize] {HTTP} (llm.south);
+  \draw[arr, <->] (ext.north west) -- node[pos=.7, left, font=\footnotesize] {\code{GET}/\code{SET NX}} (redis.south);
+  \draw[arr] (alias) -- (val);
+  \draw[dl] (ext.south) |- node[pos=.25, left, font=\footnotesize] {selhání LLM} (dlq.west);
+  \draw[dl] (val.south) |- node[pos=.25, right, font=\footnotesize] {zamítnutý fakt} (dlq.east);
+  \draw[dl] (writer.south west) to[out=-120, in=0] node[pos=.55, below right, font=\footnotesize] {constraint} ([yshift=-2mm]dlq.east);
+  \node[font=\footnotesize\ttfamily\bfseries, text=orange!70!black, below=0mm of dlq] {dlq, 1 partice};
+\end{tikzpicture}
+\caption{Architektura pipeline. Modré bloky jsou služby (kontejnery Docker
+Compose), válce úložiště, topics (pojmenované fronty zpráv) Kafky jsou popsána na šipkách (oranžově),
+které je spojují. Čárkovaně cesta zpráv, které nelze zpracovat, do
+dead-letter queue.}
+\label{fig:arch}
+\end{figure}
+
+Celý systém startuje příkazem \code{make up} (Docker Compose): Kafka, Neo4j,
+Redis, mock LLM a služby pipeline, které sdílejí jeden Python image
+(obr.~\ref{fig:arch}). Každá zpráva ve frontě \code{chunks} je jeden chunk.
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Chunker} (jednorázová úloha \code{make ingest}) rozdělí zprávy
+  a publikuje chunky. Ve výchozím režimu jen zprávy, které mají nahranou odpověď
+  pro všechny chunky.
+  \item \textbf{Extraktor} ($N$ replik) spočítá extrakční klíč
+  \code{report\_hash:chunk\_id:model:prompt\_version}. Pokud je výstup pro klíč
+  už uložen v Redisu, použije ho. Jinak zavolá LLM a výstup uloží operací
+  \code{SET NX}. Do \code{candidate-facts} posílá \emph{surový} výstup
+  i s textem chunku. Přechodné chyby LLM (429, 5xx, timeout) opakuje
+  s exponenciálním odstupem a respektuje \code{Retry-After}. Chunk, který selže
+  natrvalo, jde do DLQ místo nekonečné smyčky pádů.
+  \item \textbf{Validátor} parsuje JSON, kontroluje každý fakt (tab.~\ref{tab:checks}),
+  normalizuje jména přes aliasy ATT\&CK a spočítá identitu faktu. Platné fakty
+  posílá do \code{facts} (klíčem zprávy je \code{fact\_id}), zamítnuté do
+  \code{dlq} s kódem důvodu, verzí pravidel a původním faktem.
+  \item \textbf{Writer} zapíše fakt jednou transakcí složenou z \code{MERGE}.
+\end{enumerate}
+
+\subsection{Model grafu}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  prov/.style={draw, rounded corners=2pt, fill=gray!10, align=center, minimum height=8mm, minimum width=23mm},
+  fact/.style={draw, rounded corners=6pt, fill=orange!15, align=center, minimum height=10mm, minimum width=22mm},
+  ent/.style={draw, rounded corners=2pt, fill=blue!8, align=center, minimum height=9mm, minimum width=27mm},
+  props/.style={draw=gray!60, fill=white, align=left, font=\scriptsize, inner sep=3pt, text width=44mm},
+  lbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1pt}]
+  % vrstva původu (vlevo)
+  \node[prov] (r1) at (0, 1.5) {\textbf{Report}\\aa20-258a};
+  \node[prov] (c1) at (3.5, 1.5) {\textbf{Chunk}\\aa20-258a:9};
+  \node[prov] (r2) at (0,-1.5) {\textbf{Report}\\aa22-320a};
+  \node[prov] (c2) at (3.5,-1.5) {\textbf{Chunk}\\aa22-320a:8};
+  % fakt (uprostřed)
+  \node[fact] (f) at (7.1, 0) {\textbf{Fact}\\relace \texttt{USES}\\\texttt{b0b2ba5b\ldots}};
+  % entity (vpravo)
+  \node[ent] (s) at (11.3, 1.5) {\textbf{Tool} Mimikatz\\ATT\&CK S0002};
+  \node[ent] (o) at (11.3,-1.5) {\textbf{Technique}\\LSASS Memory, T1003.001};
+  \draw[->] (r1) -- node[lbl, above] {HAS\_CHUNK} (c1);
+  \draw[->] (r2) -- node[lbl, above] {HAS\_CHUNK} (c2);
+  \draw[->, thick] (c1) -- node[lbl, sloped, above] {ASSERTS} (f);
+  \draw[->, thick] (c2) -- node[lbl, sloped, below] {ASSERTS} (f);
+  \draw[->] (f) -- node[lbl, sloped, above] {SUBJECT} (s);
+  \draw[->] (f) -- node[lbl, sloped, below] {OBJECT} (o);
+  \draw[->, dashed, blue!60!black] (s) -- node[lbl, right, text=blue!60!black] {USES} (o);
+
+  % popisky vrstev
+  \node[font=\scriptsize\itshape, text=gray] at (1.75,-2.5) {původ (provenance)};
+  \node[font=\scriptsize\itshape, text=gray] at (11.3,-2.5) {znalost};
+\end{tikzpicture}
+\caption{Jeden fakt v grafu, skutečný příklad z ingesce: \enquote{Mimikatz
+používá techniku LSASS Memory} tvrdí dvě různé zprávy. Fakt je v grafu jednou
+(oranžový uzel) a má dvě hrany \code{ASSERTS}, každou s vlastní provenancí.
+Čárkovaně přímá hrana mezi entitami pro jednoduché dotazy.}
+\label{fig:model}
+\end{figure}
+
+Graf má dvě vrstvy (obr.~\ref{fig:model}). \emph{Znalost} (vpravo) tvoří
+entity -- aktéři, malware, nástroje, techniky, zranitelnosti, kampaně -- a fakta
+mezi nimi. \emph{Původ} (vlevo) říká, ze které zprávy a ze kterého chunku fakt
+pochází.
+
+\emph{Provenance.} Každý chunk, který fakt tvrdí, je s faktem spojen hranou
+\code{ASSERTS}. Na ní je uloženo, kdo a jak fakt vytvořil: model, verze
+promptu, verze validačních pravidel, confidence, citace z textu a jména tak,
+jak je napsal LLM. Přes \code{Chunk} a \code{Report} se dojde ke zdrojové URL.
+Když stejný fakt tvrdí další zpráva, nepřibude nový fakt, jen další hrana
+\code{ASSERTS}.
+
+\emph{Identita podle obsahu.} Aby se tvrzení z různých zpráv a běhů spojila
+do jednoho faktu, identifikátor nezávisí na tom, kdy a odkud fakt přišel, jen
+na jeho obsahu. Jména se nejdřív normalizují přes ATT\&CK (LLM napsal
+\enquote{T1003.001}, v grafu je \enquote{LSASS Memory}; \enquote{Fancy Bear}
+i \enquote{Sofacy} se změní na \enquote{APT28}). Klíč entity je typ
+a normalizované jméno (\code{Tool|mimikatz}) a \code{fact\_id} je hash
+\code{(klíč subjektu | relace | klíč objektu)}. Stejný obsah tedy dá vždy
+stejné \code{fact\_id} a \code{MERGE} najde existující uzel, místo aby vytvořil
+nový.
+
+% =====================================================================
+\section{Kafka a Neo4j: využité vlastnosti}
+\label{sec:kafka}
+
+\subsection{Apache Kafka}
+Kafka~\cite{kafka} (verze 3.9, jeden broker) ukládá zprávy do topiců. Topic
+je log: producent zapisuje na konec, konzument čte a každá zpráva má pořadové
+číslo (\emph{offset}). Přečtením se zpráva nemaže. Topic je rozdělený na
+\emph{partice}. Do které partice zpráva patří, určuje hash jejího klíče.
+
+\begin{itemize}
+  \item \textbf{Consumer groups a partice.} Každá služba čte jako jedna
+  skupina (\code{extractors}, \code{validators}, \code{writers}). Partici čte
+  v rámci skupiny vždy jen jeden člen, takže počet partic je strop
+  paralelismu. Topic \code{chunks} má 16 partic, protože extrakce je pomalá
+  a škálujeme ji (experiment jde do 8 extraktorů). Validace a zápis trvají
+  milisekundy, proto \code{candidate-facts} a \code{facts} mají 4 partice
+  a \code{dlq} jednu.
+  \item \textbf{Ruční commit = at-least-once.} Služba potvrdí offset až po
+  zpracování zprávy a odeslání výstupu. Když spadne mezi tím, dostane zprávu
+  po restartu znovu. Žádná zpráva se neztratí, ale může přijít vícekrát,
+  a každá služba proto musí opakování snést.
+  \item \textbf{Lag} je počet zpráv, které ve skupině čekají na zpracování.
+  Je to přímá míra backpressure.
+  \item \textbf{Neomezená retence.} Topicy se nemažou, takže libovolnou fázi
+  lze přehrát od začátku (reset offsetu skupiny). Na tom stojí Reprocessing.
+  \item \textbf{Klíč zprávy.} \code{facts} je klíčované \code{fact\_id}, takže
+  stejný fakt jde vždy do stejné partice a ke stejnému writeru.
+\end{itemize}
+
+
+\subsection{Neo4j}
+Neo4j 5.26~\cite{neo4j}:
+\begin{itemize}
+  \item \textbf{\code{MERGE}} uzel nebo hranu najde, a pokud neexistuje,
+  vytvoří ji. Opakovaný zápis téhož faktu proto graf nezmění.
+  \item \textbf{Constrainty jedinečnosti} na klíčích (\code{Entity.key},
+  \code{Fact.fact\_id}, \code{Report.report\_id}, \code{Chunk.chunk\_key}).
+  Bez nich můžou dva souběžné \code{MERGE} vytvořit dva stejné uzly, protože
+  ani jeden nevidí ten druhý. S nimi druhý zápis selže a writer ho zopakuje.
+  \item \textbf{Transakce.} Jeden fakt se zapíše jednou transakcí, celý, nebo
+  vůbec.
+\end{itemize}
+
+\subsection{Jak systém brání duplicitám}
+\begin{center}
+  \small
+  \begin{tabular}{@{}p{.34\linewidth}p{.6\linewidth}@{}}
+    \toprule
+    \textbf{Mechanismus} & \textbf{Co zajišťuje} \\
+    \midrule
+    uložené výstupy LLM (Redis) & opakovaně doručený chunk dostane stejný výstup, LLM se znovu nevolá \\
+    identita podle obsahu (\code{fact\_id}) & stejný fakt z různých zpráv a běhů má stejné id \\
+    \code{MERGE} místo \code{CREATE} & opakovaný zápis téhož faktu nic nepřidá \\
+    constrainty jedinečnosti & dva souběžné zápisy nevytvoří dva stejné uzly \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+Každý mechanismus jde vypnout proměnnou prostředí, aby šlo v experimentu
+Duplicates změřit, co dělá. Pády se v experimentu záměrně vyvolávají tak, že služba s danou
+pravděpodobností skončí v okamžiku, kdy už odeslala nebo zapsala výsledek,
+ale ještě nepotvrdila offset. Docker ji restartuje a zpráva přijde znovu.
+
+% =====================================================================
+\section{Validace a normalizace}
+\label{sec:validation}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Kontroly validátoru v pořadí, v jakém se provádějí. První
+  neúspěšná určí důvod zamítnutí v DLQ.}\label{tab:checks}
+  \begin{tabular}{@{}p{.6\linewidth}p{.32\linewidth}@{}}
+    \toprule
+    \textbf{Kontrola} & \textbf{Kód důvodu} \\
+    \midrule
+    výstup je platný JSON & \code{parse\_error} \\
+    fakt má správnou strukturu a povolené typy & \code{schema\_violation} \\
+    zranitelnost je CVE id & \code{invalid\_cve} \\
+    technika existuje v ATT\&CK & \code{unknown\_entity} \\
+    jméno není jen obecný popis (jen v2) & \code{generic\_entity} \\
+    relace a dvojice typů jsou povolené & \code{invalid\_signature} \\
+    subjekt a objekt nejsou totéž & \code{self\_loop} \\
+    citace je doslova v textu chunku & \code{evidence\_not\_found} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Kontrola citace je levný test halucinace: když důkaz v textu není, model fakt
+nejspíš vymyslel. Normalizace pak převede jména na kanonická jména
+z ATT\&CK.
+
+\textbf{Pravidla v1} jsou výchozí sada kontrol. \textbf{Pravidla v2} vznikla
+po rozboru chyb v nahraném výstupu a přidávají tři věci:
+\begin{itemize}
+  \item \textbf{zamítnutí obecných jmen:} jméno složené jen ze slov jako
+  \emph{threat, cyber, actors, APT, Chinese} není jméno, ale popis
+  (\enquote{cyber threat actors}). V grafu by z něj vznikl jeden uzel, který
+  by falešně propojil desítky nesouvisejících zpráv,
+  \item \textbf{jména s ID v závorce:} model občas napíše
+  \enquote{Valid Accounts [T1078]}. v1 hledala celý řetězec a techniku
+  nenašla, v2 zkusí zvlášť název i ID v závorce,
+  \item \textbf{zkrácené citace:} model občas citaci zkrátí třemi tečkami
+  (\enquote{APT28 used \ldots{} X-Agent}). Celá v textu doslova není, proto
+  ji v1 zamítla. v2 ji rozdělí v místě teček a stačí, když je v textu
+  každá část.
+\end{itemize}
+
+% =====================================================================
+\section{Návrh experimentů}
+
+Každý experiment je skript (\code{make exp-*}), který před každým během smaže
+data, spustí systém s danou konfigurací, pošle do něj chunky, každou sekundu
+změří lag a po zpracování všeho přečte výsledky z Neo4j a Kafky. Každé měření
+je opakováno \textbf{třikrát} a tabulky uvádějí průměr a rozsah min--max.
+Grafy a tabulky vyrábí \code{make plots} přímo z naměřených dat.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Návrh experimentů.}\label{tab:design}
+  \begin{tabular}{@{}p{.16\linewidth}p{.4\linewidth}p{.38\linewidth}@{}}
+    \toprule
+    \textbf{Experiment} & \textbf{Měníme} & \textbf{Měříme} \\
+    \midrule
+    Backpressure & 1, 2, 4, 8 extraktorů, LLM bez limitu a s limitem 2 požadavky/s, latence 1\,s & propustnost, lag v čase, podíl odmítnutých požadavků (HTTP~429), chunky v DLQ \\
+    Duplicates & vypnuté mechanismy proti duplicitám $\times$ kde nastane pád (nikde, extraktor, writer) & počet duplicitních uzlů a hran, počet chunků se dvěma různými výstupy LLM \\
+    Reprocessing & pravidla v1 $\rightarrow$ v2, přestavba \emph{rebuild} a \emph{in-place} & doba přestavby, volání LLM, shoda s novou ingescí, konzistence grafu \\
+    Validation and quality & surový výstup LLM, pravidla v1, pravidla v2 & důvody zamítnutí, přesnost na ručně označeném vzorku \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emph{Prostředí:} Apple M4, 16\,GB RAM, Docker Desktop 28. Backpressure
+pracuje s prvními 10 zprávami (81 chunků), Duplicates s 5 zprávami,
+Reprocessing s 10 zprávami a Validation and quality se všemi 101 zprávami.
+
+% =====================================================================
+\section{Výsledky}
+
+\subsection{Statistiky grafu}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Graf po ingesci všech 101 zpráv s pravidly v2: uzly a hrany podle
+  typu (vlevo, pod \code{Entity} jsou jednotlivé typy entit) a souhrn (vpravo).}\label{tab:graph}
+  \begin{minipage}[t]{.44\linewidth}\vspace{0pt}\centering
+  \IfFileExists{generated/graph_counts.tex}{\adjustbox{max width=\linewidth}{\input{generated/graph_counts.tex}}}{\tbd{graph\_counts}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.54\linewidth}\vspace{0pt}\centering
+  \IfFileExists{generated/graph_summary.tex}{\adjustbox{max width=\linewidth}{\input{generated/graph_summary.tex}}}{\tbd{graph\_summary}}
+  \end{minipage}
+\end{table}
+
+Model navrhl 2088 faktů (po odstranění opakování uvnitř jednoho výstupu)
+a validace jich zamítla 47,7\,\%. Po sloučení stejných faktů z různých chunků
+je v grafu 964 unikátních faktů a 625 entit. Fakty má 66 ze 101 zpráv, u ostatních žádný
+fakt validací neprošel. Zprávy CISA popisují většinou různé kampaně, takže se
+fakty mezi nimi překrývají málo. Graf nemá
+žádné duplicitní uzly ani hrany a všechny kontroly konzistence jsou nulové.
+
+Nejvíc propojené jsou entity MuddyWater (74 faktů), APT38 (72) a TrickBot
+(47). Mezi nejpropojenějšími je ale i \enquote{PRC state-sponsored cyber
+actors} (34 faktů): je to obecný popis, který pravidla v2 nezachytila, protože
+slovo \emph{PRC} chybí v seznamu obecných slov.
+
+\subsection{Validace a kvalita}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Důvody zamítnutí faktů navržených LLM pro 101 zpráv (v závorce
+  podíl ze všech navržených faktů).}\label{tab:reasons}
+  \adjustbox{max width=\linewidth}{\input{generated/quality_reasons.tex}}
+\end{table}
+
+Pravidla v1 zamítnou 21\,\% faktů, nejčastěji techniky, které v ATT\&CK
+neexistují, a nepovolené dvojice typů. Pravidla v2 zamítnou 49\,\% a dvě
+třetiny z toho jsou obecná jména.
+
+\paragraph{Přesnost.} Ručně jsem označil všech 121 faktů, které model navrhl
+pro 10 náhodně vybraných zpráv. Fakt je správný, když by ho stejně zapsal
+člověk, který čte citaci: relace z citace plyne, subjekt i objekt jsou
+konkrétní jména (ne \enquote{threat actor} ani \enquote{ransomware}) a typy
+sedí. Hodnotím fakt, ne validátor, takže pravdivý fakt, který naše schéma
+nepovoluje, je správný.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Přesnost na ručně označeném vzorku. \enquote{Zachováno správných}
+  = kolik správných faktů ze surového výstupu fáze propustí.}\label{tab:precision}
+  \adjustbox{max width=\linewidth}{\input{generated/precision.tex}}
+\end{table}
+
+Surový výstup modelu je správný jen z 36\,\%. Pravidla v1 přesnost skoro
+nezlepší (38\,\%), protože nejčastější chybu, kterou je obecné jméno místo
+pojmenovaného aktéra, nekontrolují. Pravidla v2 zvednou přesnost na
+\textbf{89\,\%} a nepřijdou přitom o žádný další správný fakt (v1 i v2
+zachovají 74\,\%). Ze 63 faktů zamítnutých jako obecné jméno byly správné jen
+2 (atribuce ke státu, \enquote{North Korea}). Většina ztracených správných
+faktů jsou aliasy, které graf stejně zná z ATT\&CK.
+
+Zbylé 4 chyby po v2 jsou chyby \emph{významu}, které žádná deterministická
+kontrola nepozná: model techniku domyslel (\enquote{APT1 established access}
+$\rightarrow$ Valid Accounts) nebo ji přiřadil špatné skupině. Další typické
+chyby modelu: kategorie místo jména (\enquote{CovidLock ALIAS\_OF
+ransomware}), doslovné čtení (\enquote{exploits coronavirus} $\rightarrow$
+zranitelnost \enquote{coronavirus}) a obrácený směr relace.
+
+\subsection{Backpressure}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{img/backpressure_throughput.pdf}{\includegraphics[width=.68\linewidth]{backpressure_throughput.pdf}}{\tbd{graf propustnosti}}
+  \caption{Úspěšně zpracované chunky za sekundu (bez chunků, které skončily
+  v DLQ) podle počtu extraktorů. Průměr ze tří běhů, úsečky min--max,
+  čárkovaně teoretické maximum.}\label{fig:bp}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{img/backpressure_lag.pdf}{\includegraphics[width=.86\linewidth]{backpressure_lag.pdf}}{\tbd{graf lagu}}
+  \caption{Lag extraktorů v čase: kolik z 81 chunků ještě čeká na zpracování.}\label{fig:lag}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Backpressure, průměr (min--max) ze tří běhů. \emph{chunky/s} =
+  propustnost extrakce, \emph{úspěšně/s} = bez chunků v DLQ, \emph{doba} =
+  celý běh, \emph{429} = podíl požadavků odmítnutých limitem, \emph{DLQ} =
+  chunky, kterým došly pokusy.}\label{tab:bp}
+  \IfFileExists{generated/backpressure.tex}{\adjustbox{max width=\linewidth}{\input{generated/backpressure.tex}}}{\tbd{tabulka}}
+\end{table}
+
+\emph{Bez limitu} roste propustnost s počtem extraktorů skoro lineárně (1,0;
+1,7; 3,3; 6,4 chunku/s), protože každý extraktor čeká na odpověď LLM a víc
+extraktorů čeká souběžně. Lag klesá tím rychleji, čím víc extraktorů běží
+(obr.~\ref{fig:lag}).
+
+\emph{S limitem 2 požadavky/s} je strop daný limitem. Užitečné jsou zhruba
+dva extraktory (limit $\times$ latence = 2), další už propustnost skoro
+nezvýší. Jen roste podíl odmítnutých požadavků (39\,\%, 64\,\%, 76\,\%) a při
+8 extraktorech v průměru 13 z 81 chunků vyčerpá pokusy a skončí v DLQ. Lag pak
+sice klesá rychleji, ale jen proto, že se část práce zahodila. Úspěšná
+propustnost je nejvyšší při 4 extraktorech a při 8 klesá.
+
+\emph{Závěr:} při limitu poskytovatele má smysl jen tolik extraktorů, kolik
+odpovídá limitu krát latence, s malou rezervou. Víc extraktorů nepomůže
+a způsobuje ztráty.
+
+\subsection{Duplicates}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Duplicity v grafu podle zapnutých mechanismů a místa pádu,
+  průměr (min--max) ze tří běhů. Sloupce \emph{entity, fakty, hrany, ASSERTS}
+  = počet duplicitních uzlů a hran, \emph{odliš.} = chunky se dvěma různými
+  výstupy LLM, \emph{DLQ} = fakty, které writer nemohl zapsat, poslední sloupec
+  = počet faktů v grafu.}\label{tab:dup}
+  \IfFileExists{generated/duplicates.tex}{\adjustbox{max width=\linewidth}{\input{generated/duplicates.tex}}}{\tbd{tabulka}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Vše zapnuto:} ve všech bězích 0 duplicit, i když extraktor
+  nebo writer padá a zprávy se doručují znovu.
+  \item \textbf{Bez úložiště výstupů:} duplicity nevzniknou, protože
+  \code{fact\_id} závisí jen na obsahu a \code{MERGE} stejný fakt sloučí.
+  Opakovaně doručený chunk ale znovu volá LLM a dostane jinou odpověď, takže
+  graf je směsí dvou různých výstupů a není reprodukovatelný. Úložiště tedy
+  nechrání před duplicitami, ale před nedeterminismem LLM.
+  \item \textbf{CREATE místo MERGE} (constrainty zapnuté): duplicity
+  nevzniknou, ale constraint odmítne každý zápis už existující entity
+  a writer takový fakt odloží do DLQ. Do grafu se dostane méně než
+  polovina faktů (6--7 ze 16). Duplicita se tak změní ve ztrátu dat.
+  \item \textbf{Vše vypnuto:} duplicitní entity vznikají i bez pádů (každý fakt
+  vytvoří vlastní kopii sdílené entity) a pády přidají duplicitní fakty
+  a hrany.
+\end{itemize}
+Pro graf bez duplicit je tedy nutný \code{MERGE} s identitou podle obsahu,
+constrainty jsou pojistka proti souběžným zápisům a úložiště výstupů zajistí
+reprodukovatelnost. Experiment je malý (5 zpráv, pád s pravděpodobností
+5\,\% na zprávu), takže writer spadl jen 0--2krát za běh.
+
+\subsection{Reprocessing}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Přestavba grafu po změně pravidel v1 $\rightarrow$ v2 (10 zpráv),
+  průměr (min--max) ze tří běhů. \emph{Shoda s ref.} = stejné fakty jako po
+  nové ingesci s v2, \emph{nekonzist.} = nálezy kontrol konzistence.}\label{tab:repro}
+  \IfFileExists{generated/reprocessing.tex}{\adjustbox{max width=\linewidth}{\input{generated/reprocessing.tex}}}{\tbd{tabulka}}
+\end{table}
+
+Obě strategie znovu přehrají uložené výstupy LLM z topicu
+\code{candidate-facts} validátorem s novými pravidly. \emph{Rebuild} nejdřív
+smaže celý graf. \emph{In-place} přehrává do živého grafu a nakonec smaže
+fakty, které podporovala jen stará pravidla (12 faktů a 17 entit, úklid trvá
+0,3\,s), graf je mezitím pořád dostupný.
+
+Obě strategie daly ve všech bězích \textbf{přesně stejný graf} jako nová
+ingesce s pravidly v2, \textbf{bez jediného volání LLM} a bez chyb
+konzistence. Přestavba trvá kolem 13\,s, stejně jako nová ingesce, protože
+10 zpráv je málo a čas tvoří hlavně režie. Se skutečným API by ale nová
+ingesce trvala desítky minut a spotřebovala kvótu, zatímco přestavba LLM
+nepotřebuje vůbec.
+
+% =====================================================================
+\section{Odpověď na výzkumnou otázku}
+
+Konzistentní graf bez duplicit z nespolehlivého LLM lze postavit, když
+pipeline splní čtyři věci:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Výstup LLM se uloží} a při opakování se použije znovu. Za tímto
+  bodem je zpracování deterministické a graf lze kdykoli přestavět bez LLM
+  (Reprocessing).
+  \item \textbf{Identita faktu je dána obsahem a zápis je idempotentní}
+  (\code{MERGE} a constrainty). Opakované doručení pak nic nepokazí
+  (Duplicates).
+  \item \textbf{Kafka s ručním commitem a DLQ:} žádná zpráva se neztratí.
+  Zpracuje se, nebo skončí v DLQ s důvodem.
+  \item \textbf{Počet workerů odpovídá limitu LLM}, ne délce fronty. Víc
+  workerů nad limit nepomůže a způsobí ztráty (Backpressure).
+\end{enumerate}
+Validace a normalizace jsou potřeba pro \emph{kvalitu}: zvednou přesnost faktů
+z 36\,\% na 89\,\%. Chyby významu ale deterministická validace nepozná.
+
+% =====================================================================
+\section{Omezení a možná vylepšení}
+
+\begin{itemize}
+  \item \textbf{Jen 101 ze 177 zpráv} kvůli denní kvótě API (starší zprávy
+  z let 2018--2022).
+  \item \textbf{Malý ručně označený vzorek} (121 faktů, jeden anotátor).
+  \item \textbf{Seznam obecných slov je neúplný}: prošly \enquote{PRC
+  state-sponsored cyber actors} a \enquote{IRGC-affiliated actors}.
+  Doplnění seznamu by byla pravidla v3, nasaditelná stejným přehráním jako
+  v Reprocessing.
+  \item \textbf{Obecní aktéři se zahazují, ne doplňují.} Lepší by bylo doplnit
+  jméno z kontextu zprávy, třeba úpravou promptu.
+  \item \textbf{Úzké schéma:} chybí relace jako \enquote{malware stahuje
+  malware} nebo \enquote{skupina patří státu}, takže validátor zamítne
+  i správné fakty tohoto druhu.
+  \item \textbf{Opakování při HTTP 429 se počítá do limitu pokusů}, takže při
+  přetížení se chunky ztrácejí do DLQ. Pomohlo by omezovat rychlost už na
+  straně klienta.
+  \item \textbf{Jeden broker a jeden writer}. Replikace ani souběh více writerů
+  nebyly měřeny.
+\end{itemize}
+
+\section{Využití nástrojů umělé inteligence}
+Při práci na projektu jsem využil nástroj umělé inteligence Claude Code od společnosti Anthropic, a to ke třem účelům:
+\begin{itemize}
+  \item \textbf{Generování kódu.} Nástroj podle mého zadání navrhoval a psal části zdrojového kódu.
+  \item \textbf{Konzultace.} S nástrojem jsem probíral možné postupy, jejich výhody a nevýhody a řešení dílčích problémů.
+  \item \textbf{Psaní technické zprávy.} Nástroj mi pomáhal s formulací a úpravami textu této zprávy.
+\end{itemize}
+
+Odkaz na GitHub: \url{https://github.com/Filipun/PDI-Project-6}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+  \addcontentsline{toc}{section}{Zdroje}
+  \bibitem{cisa}
+  CISA. \emph{Cybersecurity Advisories}. Online. Cybersecurity and Infrastructure Security Agency. Dostupné z: \url{https://www.cisa.gov/news-events/cybersecurity-advisories}. [cit. 29.~12.~2026].
+  \bibitem{attack}
+  MITRE. \emph{ATT\&CK STIX Data, Enterprise ATT\&CK 20.1}. Online. GitHub. Dostupné z: \url{https://github.com/mitre-attack/attack-stix-data}. [cit. 29.~12.~2026].
+  \bibitem{kafka}
+  Apache Software Foundation. \emph{Apache Kafka Documentation}. Online. Dostupné z: \url{https://kafka.apache.org/documentation/}. [cit. 31.~12.~2026].
+  \bibitem{neo4j}
+  Neo4j, Inc. \emph{Cypher Manual: MERGE, Constraints}. Online. Dostupné z: \url{https://neo4j.com/docs/cypher-manual/current/}. [cit. 31.~12.~2026].
+  \bibitem{gemini}
+  Google. \emph{Gemini API: OpenAI compatibility}. Online. Google AI for Developers. Dostupné z: \url{https://ai.google.dev/gemini-api/docs/openai}. [cit. 29.~12.~2026].
+\end{thebibliography}
+\endgroup
+
+\end{document}

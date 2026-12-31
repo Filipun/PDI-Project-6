@@ -1,0 +1,16 @@
+rules,reason,count
+v1,unknown_entity,168
+v1,invalid_signature,91
+v1,evidence_not_found,56
+v1,self_loop,55
+v1,invalid_cve,13
+v1,parse_error,5
+v1,unknown_relation,1
+v2,generic_entity,716
+v2,unknown_entity,120
+v2,invalid_signature,77
+v2,self_loop,56
+v2,evidence_not_found,16
+v2,invalid_cve,11
+v2,parse_error,5
+v2,unknown_relation,1

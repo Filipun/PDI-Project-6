@@ -1,0 +1,2 @@
+reports_ingested,chunks_published,chunks_in_graph,llm_outputs,facts_proposed,facts_accepted,facts_rejected,rejected_share,unparsable_outputs,chunks_dead_lettered_extractor,entities,facts,assertions,direct_edges,report_nodes,reports_with_facts,facts_per_report_mean,facts_per_report_median,facts_per_report_min,facts_per_report_max
+101,1359,307,1359,2088,1091,997,0.477,5,0,625,964,1091,964,66,66,14.79,8.5,1,87

@@ -1,0 +1,1787 @@
+{
+  "source": "CISA Cybersecurity Advisories",
+  "source_index": "https://www.cisa.gov/sitemap.xml",
+  "terms_of_use": "https://www.cisa.gov/privacy-policy (public U.S. government information)",
+  "script": "scripts/data/download_cisa.py",
+  "script_version": "1.0",
+  "built_at": "2026-12-29T01:23:08+00:00",
+  "downloaded_from": "2026-12-23T15:04:57+00:00",
+  "downloaded_to": "2026-12-29T01:22:58+00:00",
+  "n_reports": 177,
+  "total_chars": 4931500,
+  "min_chars": 1500,
+  "skipped": [],
+  "download_failures": [],
+  "reports": [
+    {
+      "report_id": "aa18-284a",
+      "alert_code": "AA18-284A",
+      "title": "Publicly Available Tools Seen in Cyber Incidents Worldwide",
+      "release_date": "2018-10-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa18-284a",
+      "downloaded_at": "2026-12-29T01:22:53+00:00",
+      "text_sha256": "6f1ff0cc6d1cb45ba6be7f224247368adc8849dadb14bbb711f2c0f71846cf54",
+      "n_chars": 36605
+    },
+    {
+      "report_id": "aa18-337a",
+      "alert_code": "AA18-337A",
+      "title": "SamSam Ransomware",
+      "release_date": "2018-12-03",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa18-337a",
+      "downloaded_at": "2026-12-29T01:22:58+00:00",
+      "text_sha256": "6406d303fd712ebd7a16c3d33de6cb08d1ac5c829c37a33220fdabc2de773fee",
+      "n_chars": 6400
+    },
+    {
+      "report_id": "aa19-024a",
+      "alert_code": "AA19-024A",
+      "title": "DNS Infrastructure Hijacking Campaign",
+      "release_date": "2019-01-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-024a",
+      "downloaded_at": "2026-12-23T15:04:57+00:00",
+      "text_sha256": "63a9c2e56bb36cf2e8beaa3312668dad81ac20f5ec9cb0d0b4d7f439f6f1dbbc",
+      "n_chars": 2936
+    },
+    {
+      "report_id": "aa19-122a",
+      "alert_code": "AA19-122A",
+      "title": "New Exploits for Unsecure SAP Systems",
+      "release_date": "2019-05-02",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-122a",
+      "downloaded_at": "2026-12-23T15:05:11+00:00",
+      "text_sha256": "bbb519edc6b36212675035ae4262edb4711328205b2aa925d22029414fa4a07c",
+      "n_chars": 3962
+    },
+    {
+      "report_id": "aa19-168a",
+      "alert_code": "AA19-168A",
+      "title": "Microsoft Operating Systems BlueKeep Vulnerability",
+      "release_date": "2019-06-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-168a",
+      "downloaded_at": "2026-12-23T15:05:13+00:00",
+      "text_sha256": "82a539456ceb927578cdae5f54943bb9ca52d7ea884987def733a746f5c13d3b",
+      "n_chars": 3593
+    },
+    {
+      "report_id": "aa19-290a",
+      "alert_code": "AA19-290A",
+      "title": "Microsoft Ending Support for Windows 7 and Windows Server 2008 R2",
+      "release_date": "2019-10-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-290a",
+      "downloaded_at": "2026-12-23T15:05:14+00:00",
+      "text_sha256": "c0c05f18e38f04bc0e1fd79b8abd92c861f57719a6c1e8dc1c5be82021c36b83",
+      "n_chars": 2511
+    },
+    {
+      "report_id": "aa19-339a",
+      "alert_code": "AA19-339A",
+      "title": "Dridex Malware",
+      "release_date": "2019-12-05",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-339a",
+      "downloaded_at": "2026-12-23T15:05:16+00:00",
+      "text_sha256": "c2dccdc40d008e189f3213d42ab6219796b137f011f2917f82cabc46d26cf399",
+      "n_chars": 27901
+    },
+    {
+      "report_id": "aa20-006a",
+      "alert_code": "AA20-006A",
+      "title": "Potential for Iranian Cyber Response to U.S. Military Strike in Baghdad",
+      "release_date": "2020-01-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-006a",
+      "downloaded_at": "2026-12-23T15:05:17+00:00",
+      "text_sha256": "2b029115f89f3c91faf00a0522a2be531a0c10def091217318b10b34fc578b64",
+      "n_chars": 16831
+    },
+    {
+      "report_id": "aa20-010a",
+      "alert_code": "AA20-010A",
+      "title": "Continued Exploitation of Pulse Secure VPN Vulnerability",
+      "release_date": "2020-01-10",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-010a",
+      "downloaded_at": "2026-12-23T15:05:18+00:00",
+      "text_sha256": "a13f28d6340943d764ca024bd94c1481d03f8651d3067da62e2f1bdc547a1b06",
+      "n_chars": 3146
+    },
+    {
+      "report_id": "aa20-014a",
+      "alert_code": "AA20-014A",
+      "title": "Critical Vulnerabilities in Microsoft Windows Operating Systems",
+      "release_date": "2020-01-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-014a",
+      "downloaded_at": "2026-12-23T15:05:20+00:00",
+      "text_sha256": "aad0abbff90b79254c696fd502288d0c4edf793ec76863df719fde02c907f4ef",
+      "n_chars": 8664
+    },
+    {
+      "report_id": "aa20-020a",
+      "alert_code": "AA20-020A",
+      "title": "Critical Vulnerability in Citrix Application Delivery Controller, Gateway, and SD-WAN WANOP",
+      "release_date": "2020-01-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a",
+      "downloaded_at": "2026-12-23T15:05:22+00:00",
+      "text_sha256": "93f2706918b77f18424ee0438447ecdef0e35872392035328c556d51472647ec",
+      "n_chars": 8179
+    },
+    {
+      "report_id": "aa20-031a",
+      "alert_code": "AA20-031A",
+      "title": "Detecting Citrix CVE-2019-19781",
+      "release_date": "2020-01-31",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-031a",
+      "downloaded_at": "2026-12-23T15:05:23+00:00",
+      "text_sha256": "a702d0e5a26a93363fb36dced0749e1cb019b353dc50d1c2c0d15de05cef9ecc",
+      "n_chars": 13584
+    },
+    {
+      "report_id": "aa20-049a",
+      "alert_code": "AA20-049A",
+      "title": "Ransomware Impacting Pipeline Operations",
+      "release_date": "2020-02-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-049a",
+      "downloaded_at": "2026-12-23T15:05:24+00:00",
+      "text_sha256": "b3ea43c92e65ae342f2a5717c58d891dc8f3a449ac9f8bff51a850eef94234fc",
+      "n_chars": 10342
+    },
+    {
+      "report_id": "aa20-073a",
+      "alert_code": "AA20-073A",
+      "title": "Enterprise VPN Security",
+      "release_date": "2020-03-13",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-073a",
+      "downloaded_at": "2026-12-23T15:05:26+00:00",
+      "text_sha256": "a3d716262780af3e189546b651e2d03ffefe485525d90a20cfe6bae7276cfc94",
+      "n_chars": 3237
+    },
+    {
+      "report_id": "aa20-099a",
+      "alert_code": "AA20-099A",
+      "title": "COVID-19 Exploited by Malicious Cyber Actors",
+      "release_date": "2020-04-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-099a",
+      "downloaded_at": "2026-12-23T15:05:28+00:00",
+      "text_sha256": "a789ec2b66a898fed6434b7a89cb3e869be210b1e33d2194dd8a5d95a6459a58",
+      "n_chars": 19923
+    },
+    {
+      "report_id": "aa20-106a",
+      "alert_code": "AA20-106A",
+      "title": "Guidance on the North Korean Cyber Threat",
+      "release_date": "2020-04-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-106a",
+      "downloaded_at": "2026-12-23T15:05:29+00:00",
+      "text_sha256": "cd1c3d76c2e3e4dd559b78eb07113e44df52f549fc7086c5e78d74156c1d8e48",
+      "n_chars": 31339
+    },
+    {
+      "report_id": "aa20-107a",
+      "alert_code": "AA20-107A",
+      "title": "Continued Threat Actor Exploitation Post Pulse Secure VPN Patching",
+      "release_date": "2020-04-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-107a",
+      "downloaded_at": "2026-12-23T15:05:31+00:00",
+      "text_sha256": "85e8b39e76bc1a2df5d51e506b15051c079f252accb7ba8c3765770057fd611e",
+      "n_chars": 14254
+    },
+    {
+      "report_id": "aa20-120a",
+      "alert_code": "AA20-120A",
+      "title": "Microsoft Office 365 Security Recommendations",
+      "release_date": "2020-04-29",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-120a",
+      "downloaded_at": "2026-12-23T15:05:32+00:00",
+      "text_sha256": "f08467e79c6c5e38e427be304f127020797c04feb759bf523ffc1d75a8db16ab",
+      "n_chars": 8287
+    },
+    {
+      "report_id": "aa20-126a",
+      "alert_code": "AA20-126A",
+      "title": "APT Groups Target Healthcare and Essential Services",
+      "release_date": "2020-05-05",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-126a",
+      "downloaded_at": "2026-12-23T15:05:34+00:00",
+      "text_sha256": "6f203cae0cf3b9a723c26a75169ba922ec5eae5c642cc776b443593eb2e572d1",
+      "n_chars": 9693
+    },
+    {
+      "report_id": "aa20-133a",
+      "alert_code": "AA20-133A",
+      "title": "Top 10 Routinely Exploited Vulnerabilities",
+      "release_date": "2020-05-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-133a",
+      "downloaded_at": "2026-12-23T15:05:35+00:00",
+      "text_sha256": "77596fc3a750141934d5939f58372d6ff6ac7448e6796a210b18572464333c8d",
+      "n_chars": 14457
+    },
+    {
+      "report_id": "aa20-183a",
+      "alert_code": "AA20-183A",
+      "title": "Defending Against Malicious Cyber Activity Originating from Tor",
+      "release_date": "2020-07-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-183a",
+      "downloaded_at": "2026-12-23T15:05:37+00:00",
+      "text_sha256": "085ab6b2f93d511fc098e1d22f1a2e860adb338ead36abe8dff98cbce9474a57",
+      "n_chars": 17003
+    },
+    {
+      "report_id": "aa20-195a",
+      "alert_code": "AA20-195A",
+      "title": "Critical Vulnerability in SAP NetWeaver AS Java",
+      "release_date": "2020-07-13",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-195a",
+      "downloaded_at": "2026-12-23T15:05:38+00:00",
+      "text_sha256": "d8226b7841f45ba7e6e4f9414504ebb4ee405ecd9cfa5303f5c2fe3e58f970b3",
+      "n_chars": 6060
+    },
+    {
+      "report_id": "aa20-198a",
+      "alert_code": "AA20-198A",
+      "title": "Malicious Cyber Actor Use of Network Tunneling and Spoofing to Obfuscate Geolocation",
+      "release_date": "2020-07-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-198a",
+      "downloaded_at": "2026-12-23T15:05:39+00:00",
+      "text_sha256": "3476e07b3417e187eb8dbc39f34e6083bc31220e3d19643802c708cdde0f6237",
+      "n_chars": 5685
+    },
+    {
+      "report_id": "aa20-205a",
+      "alert_code": "AA20-205A",
+      "title": "NSA and CISA Recommend Immediate Actions to Reduce Exposure Across Operational Technologies and Control Systems",
+      "release_date": "2020-07-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-205a",
+      "downloaded_at": "2026-12-23T15:05:41+00:00",
+      "text_sha256": "38241b7e106132952d7f5a9d1a064051a68cc08acb6e84c81982d18b09c5f8a9",
+      "n_chars": 14383
+    },
+    {
+      "report_id": "aa20-206a",
+      "alert_code": "AA20-206A",
+      "title": "Threat Actor Exploitation of F5 BIG-IP CVE-2020-5902",
+      "release_date": "2020-07-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-206a",
+      "downloaded_at": "2026-12-23T15:05:42+00:00",
+      "text_sha256": "ab0b629e9b4759b36e30c697b1dabd6540dbf0e7f6d2a5d83eec1b599748acf6",
+      "n_chars": 5343
+    },
+    {
+      "report_id": "aa20-209a",
+      "alert_code": "AA20-209A",
+      "title": "Potential Legacy Risk from Malware Targeting QNAP NAS Devices",
+      "release_date": "2020-07-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a",
+      "downloaded_at": "2026-12-23T15:05:44+00:00",
+      "text_sha256": "1e0806267f4e505304bd62be38bb92df3e43f1e3982a95cd9881f31805dd9e2a",
+      "n_chars": 7754
+    },
+    {
+      "report_id": "aa20-225a",
+      "alert_code": "AA20-225A",
+      "title": "Malicious Cyber Actor Spoofing COVID-19 Loan Relief Webpage via Phishing Emails",
+      "release_date": "2020-08-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-225a",
+      "downloaded_at": "2026-12-23T15:05:45+00:00",
+      "text_sha256": "ed4fbd4415b4ae738afe0177b1bbe4db09b097921a8cf191b4e34b7c7e98e9cf",
+      "n_chars": 3648
+    },
+    {
+      "report_id": "aa20-227a",
+      "alert_code": "AA20-227A",
+      "title": "Phishing Emails Used to Deploy KONNI Malware",
+      "release_date": "2020-08-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-227a",
+      "downloaded_at": "2026-12-23T15:05:47+00:00",
+      "text_sha256": "ee67201355d336922ae55902fa82f391eb880bdff7ab42893bbd64e721227ff5",
+      "n_chars": 8996
+    },
+    {
+      "report_id": "aa20-239a",
+      "alert_code": "AA20-239A",
+      "title": "FASTCash 2.0: North Korea's BeagleBoyz Robbing Banks",
+      "release_date": "2020-08-26",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-239a",
+      "downloaded_at": "2026-12-23T15:05:48+00:00",
+      "text_sha256": "c67b68aa624c3c6550bd36214ff9c404204441d254042e97c65b1dbf245989a5",
+      "n_chars": 47935
+    },
+    {
+      "report_id": "aa20-245a",
+      "alert_code": "AA20-245A",
+      "title": "Technical Approaches to Uncovering and Remediating Malicious Activity",
+      "release_date": "2020-09-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-245a",
+      "downloaded_at": "2026-12-23T15:05:50+00:00",
+      "text_sha256": "8fca087c35d8163b47bfd0b5e778568892773ccf096c1cbd991d399c5fbc41dd",
+      "n_chars": 33081
+    },
+    {
+      "report_id": "aa20-258a",
+      "alert_code": "AA20-258A",
+      "title": "Chinese Ministry of State Security-Affiliated Cyber Threat Actor Activity",
+      "release_date": "2020-09-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-258a",
+      "downloaded_at": "2026-12-23T15:05:52+00:00",
+      "text_sha256": "decdde871ad2ec58fd77ef1453dc23408d78af8b016ceb5c645702822e7d20aa",
+      "n_chars": 23764
+    },
+    {
+      "report_id": "aa20-259a",
+      "alert_code": "AA20-259A",
+      "title": "Iran-Based Threat Actor Exploits VPN Vulnerabilities",
+      "release_date": "2020-09-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-259a",
+      "downloaded_at": "2026-12-23T15:05:54+00:00",
+      "text_sha256": "010c324d8ff57e0ca0696060350c626382c96897172e8b39919a0130aeb9f70b",
+      "n_chars": 16995
+    },
+    {
+      "report_id": "aa20-266a",
+      "alert_code": "AA20-266A",
+      "title": "LokiBot Malware",
+      "release_date": "2020-09-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-266a",
+      "downloaded_at": "2026-12-23T15:05:55+00:00",
+      "text_sha256": "b63c5f570a2822afa9bd20065db1e7a0fda5bcc43913b8b8636ba044a3a18890",
+      "n_chars": 9853
+    },
+    {
+      "report_id": "aa20-275a",
+      "alert_code": "AA20-275A",
+      "title": "Potential for China Cyber Response to Heightened U.S.–China Tensions",
+      "release_date": "2020-10-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-275a",
+      "downloaded_at": "2026-12-23T15:05:56+00:00",
+      "text_sha256": "6dee6b82983b70524f169541cf1e8b24604837f7bb448e1283ef97e571336e43",
+      "n_chars": 36203
+    },
+    {
+      "report_id": "aa20-280a",
+      "alert_code": "AA20-280A",
+      "title": "Emotet Malware",
+      "release_date": "2020-10-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-280a",
+      "downloaded_at": "2026-12-23T15:05:57+00:00",
+      "text_sha256": "a0bdfb3ef02f71ba635e2f52d8895042c47241203e745ddf8d9397a2f3c93c5c",
+      "n_chars": 15228
+    },
+    {
+      "report_id": "aa20-283a",
+      "alert_code": "AA20-283A",
+      "title": "APT Actors Chaining Vulnerabilities Against SLTT, Critical Infrastructure, and Elections Organizations",
+      "release_date": "2020-10-09",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-283a",
+      "downloaded_at": "2026-12-23T15:05:59+00:00",
+      "text_sha256": "1d69f133b5f7650d0ecd12c02372569156795c30a86cf37abf2dd156c4980e69",
+      "n_chars": 17213
+    },
+    {
+      "report_id": "aa20-296a",
+      "alert_code": "AA20-296A",
+      "title": "Russian State-Sponsored Advanced Persistent Threat Actor Compromises U.S. Government Targets",
+      "release_date": "2020-10-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-296a",
+      "downloaded_at": "2026-12-23T15:06:01+00:00",
+      "text_sha256": "85c8fb5d40936e040cc701e0e02b8d2e69a9538630c29bd1f4157c370cba21e4",
+      "n_chars": 19317
+    },
+    {
+      "report_id": "aa20-296b",
+      "alert_code": "AA20-296B",
+      "title": "Iranian Advanced Persistent Threat Actors Threaten Election-Related Systems",
+      "release_date": "2020-10-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-296b",
+      "downloaded_at": "2026-12-23T15:06:02+00:00",
+      "text_sha256": "5c788fba3c2ecd677d0fc0846cd2790c59376b07dc9a441ced0132436c39844b",
+      "n_chars": 15192
+    },
+    {
+      "report_id": "aa20-301a",
+      "alert_code": "AA20-301A",
+      "title": "North Korean Advanced Persistent Threat Focus: Kimsuky",
+      "release_date": "2020-10-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-301a",
+      "downloaded_at": "2026-12-23T15:06:04+00:00",
+      "text_sha256": "4bcf45b48e9e75cd1d18958e7edff725c5cd68d82dd00045fcb45947eb4e36e3",
+      "n_chars": 27023
+    },
+    {
+      "report_id": "aa20-302a",
+      "alert_code": "AA20-302A",
+      "title": "Ransomware Activity Targeting the Healthcare and Public Health Sector",
+      "release_date": "2020-10-28",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-302a",
+      "downloaded_at": "2026-12-23T15:06:05+00:00",
+      "text_sha256": "78eee26cb55cafce939b48b5c2199eff088a4748b392189fbf7ceb3a7679fdc4",
+      "n_chars": 41950
+    },
+    {
+      "report_id": "aa20-304a",
+      "alert_code": "AA20-304A",
+      "title": "Iranian Advanced Persistent Threat Actor Identified Obtaining Voter Registration Data",
+      "release_date": "2020-10-30",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-304a",
+      "downloaded_at": "2026-12-23T15:06:07+00:00",
+      "text_sha256": "dbb864d8a36d8f96cd60c5ebfd1286ba71835699df2d08a6b4c00f49bce40bbc",
+      "n_chars": 19992
+    },
+    {
+      "report_id": "aa20-336a",
+      "alert_code": "AA20-336A",
+      "title": "Advanced Persistent Threat Actors Targeting U.S. Think Tanks",
+      "release_date": "2020-12-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-336a",
+      "downloaded_at": "2026-12-23T15:06:08+00:00",
+      "text_sha256": "f3b02669f6cb3188cb7dbbff3b912cf9fe99ede01b324be37a13d0e341a2a74a",
+      "n_chars": 16393
+    },
+    {
+      "report_id": "aa20-345a",
+      "alert_code": "AA20-345A",
+      "title": "Cyber Actors Target K-12 Distance Learning Education to Cause Disruptions and Steal Data",
+      "release_date": "2020-12-10",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-345a",
+      "downloaded_at": "2026-12-23T15:06:10+00:00",
+      "text_sha256": "3a8c958f439b042af4c31978e904f244fc34f9dce5e8f57d56167eca1d3daeb1",
+      "n_chars": 19164
+    },
+    {
+      "report_id": "aa20-352a",
+      "alert_code": "AA20-352A",
+      "title": "Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations",
+      "release_date": "2020-12-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a",
+      "downloaded_at": "2026-12-23T15:06:11+00:00",
+      "text_sha256": "176a14a9fb572ed70bf226e4efd26a9afb355bcea883463cd41098bdea20145a",
+      "n_chars": 52111
+    },
+    {
+      "report_id": "aa21-008a",
+      "alert_code": "AA21-008A",
+      "title": "Detecting Post-Compromise Threat Activity in Microsoft Cloud Environments",
+      "release_date": "2021-01-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-008a",
+      "downloaded_at": "2026-12-23T15:06:13+00:00",
+      "text_sha256": "ec905ea79d06ee243f8be3c8cb1478d1a568c68e38e74c083b173166e4527a27",
+      "n_chars": 30494
+    },
+    {
+      "report_id": "aa21-042a",
+      "alert_code": "AA21-042A",
+      "title": "Compromise of U.S. Water Treatment Facility",
+      "release_date": "2021-02-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-042a",
+      "downloaded_at": "2026-12-23T15:06:14+00:00",
+      "text_sha256": "d7ce0a5bde2b17fa6c94324894c9704ff3417022d152bab4fea6c0cdbe79146b",
+      "n_chars": 9048
+    },
+    {
+      "report_id": "aa21-048a",
+      "alert_code": "AA21-048A",
+      "title": "AppleJeus: Analysis of North Korea’s Cryptocurrency Malware",
+      "release_date": "2021-02-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-048a",
+      "downloaded_at": "2026-12-23T15:06:16+00:00",
+      "text_sha256": "39393d7b9fd0b7d2c0586f7e625779c4ef4a261cee543c7dfe3938362cbfaca8",
+      "n_chars": 56796
+    },
+    {
+      "report_id": "aa21-055a",
+      "alert_code": "AA21-055A",
+      "title": "Exploitation of Accellion File Transfer Appliance",
+      "release_date": "2021-02-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-055a",
+      "downloaded_at": "2026-12-23T15:06:21+00:00",
+      "text_sha256": "339284182ea89dfb63607b09c038a74a2214e551eb4d5e7e2de33e7464b3b081",
+      "n_chars": 7743
+    },
+    {
+      "report_id": "aa21-062a",
+      "alert_code": "AA21-062A",
+      "title": "Mitigate Microsoft Exchange Server Vulnerabilities",
+      "release_date": "2021-03-03",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-062a",
+      "downloaded_at": "2026-12-23T15:06:21+00:00",
+      "text_sha256": "ff6b6b78e78bb82735711005a927a33cde791110984fb3127911252f1a1e293e",
+      "n_chars": 27157
+    },
+    {
+      "report_id": "aa21-076a",
+      "alert_code": "AA21-076A",
+      "title": "TrickBot Malware",
+      "release_date": "2021-03-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-076a",
+      "downloaded_at": "2026-12-23T15:06:22+00:00",
+      "text_sha256": "1f7c56941730fa16bc58636ef362d5e7265ba9a758731d80ac5110942d8ee89c",
+      "n_chars": 19096
+    },
+    {
+      "report_id": "aa21-077a",
+      "alert_code": "AA21-077A",
+      "title": "Detecting Post-Compromise Threat Activity Using the CHIRP IOC Detection Tool",
+      "release_date": "2021-03-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-077a",
+      "downloaded_at": "2026-12-23T15:06:24+00:00",
+      "text_sha256": "ff8d3b35725f040f88cb9d2f40c73fb70a9d284315fbbbbb28cc77dd17e8b488",
+      "n_chars": 7424
+    },
+    {
+      "report_id": "aa21-110a",
+      "alert_code": "AA21-110A",
+      "title": "Exploitation of Pulse Connect Secure Vulnerabilities",
+      "release_date": "2021-04-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-110a",
+      "downloaded_at": "2026-12-23T15:06:25+00:00",
+      "text_sha256": "1afd6fed6864825ee3c17106b6ccb2ad64346b7da9afe3a0f4c710764dde7b2a",
+      "n_chars": 21624
+    },
+    {
+      "report_id": "aa21-116a",
+      "alert_code": "AA21-116A",
+      "title": "Russian Foreign Intelligence Service (SVR) Cyber Operations: Trends and Best Practices for Network Defenders",
+      "release_date": "2021-04-26",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-116a",
+      "downloaded_at": "2026-12-23T15:06:34+00:00",
+      "text_sha256": "250e9be99811095a32f97ab6092ef0afd1902acb1b3d4a0969653686af3a4278",
+      "n_chars": 13198
+    },
+    {
+      "report_id": "aa21-131a",
+      "alert_code": "AA21-131A",
+      "title": "DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks",
+      "release_date": "2021-05-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a",
+      "downloaded_at": "2026-12-23T15:06:35+00:00",
+      "text_sha256": "b3fa36a1373cb0528e6cab8dc933063950431fcb0786c0281b78c8151ab02b65",
+      "n_chars": 16315
+    },
+    {
+      "report_id": "aa21-148a",
+      "alert_code": "AA21-148A",
+      "title": "Sophisticated Spearphishing Campaign Targets Government Organizations, IGOs, and NGOs",
+      "release_date": "2021-05-28",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-148a",
+      "downloaded_at": "2026-12-23T15:06:35+00:00",
+      "text_sha256": "6bb11e8e6524d34141cf907ff392a5af7980672e129b1d642dde7831f226086a",
+      "n_chars": 15504
+    },
+    {
+      "report_id": "aa21-200a",
+      "alert_code": "AA21-200A",
+      "title": "Tactics, Techniques, and Procedures of Indicted APT40 Actors Associated with China’s MSS Hainan State Security Department",
+      "release_date": "2021-07-19",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-200a",
+      "downloaded_at": "2026-12-23T15:06:37+00:00",
+      "text_sha256": "d8bf32b085eaacfdc78975188147c5ebfb7a6bdd71892bb54be3201ccad9366b",
+      "n_chars": 29076
+    },
+    {
+      "report_id": "aa21-200b",
+      "alert_code": "AA21-200B",
+      "title": "Chinese State-Sponsored Cyber Operations: Observed TTPs",
+      "release_date": "2021-07-19",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-200b",
+      "downloaded_at": "2026-12-23T15:06:40+00:00",
+      "text_sha256": "016c040eaa05bdfeb75f7bb05dd3a01f27a57edd717f29deb3ec75ba97704c0b",
+      "n_chars": 57476
+    },
+    {
+      "report_id": "aa21-201a",
+      "alert_code": "AA21-201A",
+      "title": "Chinese Gas Pipeline Intrusion Campaign, 2011 to 2013",
+      "release_date": "2021-07-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-201a",
+      "downloaded_at": "2026-12-23T15:06:43+00:00",
+      "text_sha256": "40c4a5958dfbbbfc9e50781242fbfbe4993d962358af5b1c32272505466a97b4",
+      "n_chars": 20962
+    },
+    {
+      "report_id": "aa21-209a",
+      "alert_code": "AA21-209A",
+      "title": "Top Routinely Exploited Vulnerabilities",
+      "release_date": "2021-07-28",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-209a",
+      "downloaded_at": "2026-12-23T15:06:43+00:00",
+      "text_sha256": "da7b2b418c7bf4cc44703f31c204dcc16e97c15ccb09b1e1cb1bc87271082a61",
+      "n_chars": 49166
+    },
+    {
+      "report_id": "aa21-229a",
+      "alert_code": "AA21-229A",
+      "title": "BadAlloc Vulnerability Affecting BlackBerry QNX RTOS",
+      "release_date": "2021-08-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-229a",
+      "downloaded_at": "2026-12-23T15:06:45+00:00",
+      "text_sha256": "dec4b9657d656b4e6f8150aee1b28eb9ba5e765f0777aba00fb44257456364a8",
+      "n_chars": 5253
+    },
+    {
+      "report_id": "aa21-243a",
+      "alert_code": "AA21-243A",
+      "title": "Ransomware Awareness for Holidays and Weekends",
+      "release_date": "2021-08-31",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-243a",
+      "downloaded_at": "2026-12-23T15:06:46+00:00",
+      "text_sha256": "1e2f5d667b45a9905b410627e3f1d3d438c1f11fa6d5ec711de7322a3513adca",
+      "n_chars": 18957
+    },
+    {
+      "report_id": "aa21-259a",
+      "alert_code": "AA21-259A",
+      "title": "APT Actors Exploiting Newly Identified Vulnerability in ManageEngine ADSelfService Plus",
+      "release_date": "2021-09-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-259a",
+      "downloaded_at": "2026-12-23T15:06:48+00:00",
+      "text_sha256": "25980ce618743b252fceb399f9b3b00dd0442b03d6d60db12d9303889ae94c8f",
+      "n_chars": 12255
+    },
+    {
+      "report_id": "aa21-287a",
+      "alert_code": "AA21-287A",
+      "title": "Ongoing Cyber Threats to U.S. Water and Wastewater Systems",
+      "release_date": "2021-10-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-287a",
+      "downloaded_at": "2026-12-23T15:06:49+00:00",
+      "text_sha256": "f5714acbc4c2c48fa394484c216b80d4d2a352cf777ac09ff8ca4fe50f410791",
+      "n_chars": 16640
+    },
+    {
+      "report_id": "aa21-291a",
+      "alert_code": "AA21-291A",
+      "title": "BlackMatter Ransomware",
+      "release_date": "2021-10-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-291a",
+      "downloaded_at": "2026-12-23T15:06:50+00:00",
+      "text_sha256": "e716994ef26e44ceee523b9817584afbc432f6a72572d3dc8642c6e822b2e1fd",
+      "n_chars": 15731
+    },
+    {
+      "report_id": "aa21-321a",
+      "alert_code": "AA21-321A",
+      "title": "Iranian Government-Sponsored APT Cyber Actors Exploiting Microsoft Exchange and Fortinet Vulnerabilities in Furtherance of Malicious Activities",
+      "release_date": "2021-11-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-321a",
+      "downloaded_at": "2026-12-23T15:06:52+00:00",
+      "text_sha256": "de90c35f40fe7256a000c7d3ab29a27a6f388cc6acba6711228c31bf2a38c420",
+      "n_chars": 17346
+    },
+    {
+      "report_id": "aa21-336a",
+      "alert_code": "AA21-336A",
+      "title": "APT Actors Exploiting CVE-2021-44077 in Zoho ManageEngine ServiceDesk Plus",
+      "release_date": "2021-12-02",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-336a",
+      "downloaded_at": "2026-12-23T15:06:53+00:00",
+      "text_sha256": "0a0ea2affc71102b322a95d5dbc9abd7da9d2a409cc1c672c74269884a1b93bb",
+      "n_chars": 13516
+    },
+    {
+      "report_id": "aa21-356a",
+      "alert_code": "AA21-356A",
+      "title": "Mitigating Log4Shell and Other Log4j-Related Vulnerabilities",
+      "release_date": "2021-12-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a",
+      "downloaded_at": "2026-12-23T15:06:55+00:00",
+      "text_sha256": "d7813f0e59f4ee59de17becf0244691ed6d80c8b9cbc9e216478a19de3bb5c0d",
+      "n_chars": 25956
+    },
+    {
+      "report_id": "aa22-011a",
+      "alert_code": "AA22-011A",
+      "title": "Understanding and Mitigating Russian State-Sponsored Cyber Threats to U.S. Critical Infrastructure",
+      "release_date": "2022-01-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-011a",
+      "downloaded_at": "2026-12-23T15:06:57+00:00",
+      "text_sha256": "4556288ac4c6ac22bf4301e9dceb0a6c64ae021efc8636443be84ee7bba44c7d",
+      "n_chars": 27473
+    },
+    {
+      "report_id": "aa22-040a",
+      "alert_code": "AA22-040A",
+      "title": "2021 Trends Show Increased Globalized Threat of Ransomware",
+      "release_date": "2022-02-09",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-040a",
+      "downloaded_at": "2026-12-23T15:06:58+00:00",
+      "text_sha256": "dd2e3e1061d2ff6e589cefddb8e3b58157660eb66769eff2a0871a947b02d181",
+      "n_chars": 23724
+    },
+    {
+      "report_id": "aa22-047a",
+      "alert_code": "AA22-047A",
+      "title": "Russian State-Sponsored Cyber Actors Target Cleared Defense Contractor Networks to Obtain Sensitive U.S. Defense Information and Technology",
+      "release_date": "2022-02-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-047a",
+      "downloaded_at": "2026-12-23T15:07:00+00:00",
+      "text_sha256": "53823f1d437ace220408129c4d75c65800dd682a847a50136c1851fb4f24cefc",
+      "n_chars": 41399
+    },
+    {
+      "report_id": "aa22-054a",
+      "alert_code": "AA22-054A",
+      "title": "New Sandworm Malware Cyclops Blink Replaces VPNFilter",
+      "release_date": "2022-02-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-054a",
+      "downloaded_at": "2026-12-23T15:07:01+00:00",
+      "text_sha256": "c12cb604c4c662881d974b726527c5a912305bbbfaba96ce075719d956ab0bdc",
+      "n_chars": 13085
+    },
+    {
+      "report_id": "aa22-055a",
+      "alert_code": "AA22-055A",
+      "title": "Iranian Government-Sponsored Actors Conduct Cyber Operations Against Global Government and Commercial Networks",
+      "release_date": "2022-02-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-055a",
+      "downloaded_at": "2026-12-23T15:07:03+00:00",
+      "text_sha256": "1b7b524516baf7a2efa9fc6e9b89b0afac58a863e11ed27abdacee79d0e18f3d",
+      "n_chars": 33289
+    },
+    {
+      "report_id": "aa22-057a",
+      "alert_code": "AA22-057A",
+      "title": "Update: Destructive Malware Targeting Organizations in Ukraine",
+      "release_date": "2022-02-26",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-057a",
+      "downloaded_at": "2026-12-23T15:07:04+00:00",
+      "text_sha256": "79fbdca9aa2e4173ea221e14a9ea3580a4d6c26ea6b40cee73800fd3196cc041",
+      "n_chars": 31090
+    },
+    {
+      "report_id": "aa22-074a",
+      "alert_code": "AA22-074A",
+      "title": "Russian State-Sponsored Cyber Actors Gain Network Access by Exploiting Default Multifactor Authentication Protocols and “PrintNightmare” Vulnerability",
+      "release_date": "2022-03-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-074a",
+      "downloaded_at": "2026-12-23T15:07:08+00:00",
+      "text_sha256": "eb0fc2cc7b87de86854ea285c5e208481cd5f45b82160ce9a5ab0e701b1e6657",
+      "n_chars": 13537
+    },
+    {
+      "report_id": "aa22-076a",
+      "alert_code": "AA22-076A",
+      "title": "Strengthening Cybersecurity of SATCOM Network Providers and Customers",
+      "release_date": "2022-03-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-076a",
+      "downloaded_at": "2026-12-23T15:07:08+00:00",
+      "text_sha256": "645db7fa7eba3fe666e30f89803cac983abb79f239febcbc32e902bd7415a431",
+      "n_chars": 7536
+    },
+    {
+      "report_id": "aa22-083a",
+      "alert_code": "AA22-083A",
+      "title": "Tactics, Techniques, and Procedures of Indicted State-Sponsored Russian Cyber Actors Targeting the Energy Sector",
+      "release_date": "2022-03-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-083a",
+      "downloaded_at": "2026-12-23T15:07:10+00:00",
+      "text_sha256": "d382b8e75c61702ade8144f610ecd256bcd4f79da34d2a5c420ebda35fb33e1b",
+      "n_chars": 53148
+    },
+    {
+      "report_id": "aa22-103a",
+      "alert_code": "AA22-103A",
+      "title": "APT Cyber Tools Targeting ICS/SCADA Devices",
+      "release_date": "2022-04-13",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a",
+      "downloaded_at": "2026-12-23T15:07:17+00:00",
+      "text_sha256": "bc03627894efe9f858b61e06af6b1067a0864ac9b526063aaf036183990df3e9",
+      "n_chars": 14806
+    },
+    {
+      "report_id": "aa22-108a",
+      "alert_code": "AA22-108A",
+      "title": "TraderTraitor: North Korean State-Sponsored APT Targets Blockchain Companies",
+      "release_date": "2022-04-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a",
+      "downloaded_at": "2026-12-23T15:07:27+00:00",
+      "text_sha256": "febdfac6b23979a30bbb9a9b7db695f331698f8069b50ae900139f669d62a986",
+      "n_chars": 24697
+    },
+    {
+      "report_id": "aa22-110a",
+      "alert_code": "AA22-110A",
+      "title": "Russian State-Sponsored and Criminal Cyber Threats to Critical Infrastructure",
+      "release_date": "2022-04-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a",
+      "downloaded_at": "2026-12-23T15:07:30+00:00",
+      "text_sha256": "1391b6567b9a4a6127523120497c00616625c48e46c57f3e33e4b3f7188da26d",
+      "n_chars": 51735
+    },
+    {
+      "report_id": "aa22-117a",
+      "alert_code": "AA22-117A",
+      "title": "2021 Top Routinely Exploited Vulnerabilities",
+      "release_date": "2022-04-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-117a",
+      "downloaded_at": "2026-12-23T15:07:31+00:00",
+      "text_sha256": "ebfd6ae78fc7c5f53e5a5315eff61b66d36c625fdc31226bc44680db55ec4685",
+      "n_chars": 26753
+    },
+    {
+      "report_id": "aa22-131a",
+      "alert_code": "AA22-131A",
+      "title": "Protecting Against Cyber Threats to Managed Service Providers and their Customers",
+      "release_date": "2022-05-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-131a",
+      "downloaded_at": "2026-12-23T15:07:32+00:00",
+      "text_sha256": "ee9b518b43c3b5fff82dd7001696601c7d81d03fb685becbc3eef9e0099ce3d5",
+      "n_chars": 26386
+    },
+    {
+      "report_id": "aa22-137a",
+      "alert_code": "AA22-137A",
+      "title": "Weak Security Controls and Practices Routinely Exploited for Initial Access",
+      "release_date": "2022-05-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-137a",
+      "downloaded_at": "2026-12-23T15:07:34+00:00",
+      "text_sha256": "691d8b75ad0e766ab60c767fa534372e301aad62467d3c4d540d54c5e06154fe",
+      "n_chars": 15411
+    },
+    {
+      "report_id": "aa22-138a",
+      "alert_code": "AA22-138A",
+      "title": "Threat Actors Exploiting F5 BIG-IP CVE-2022-1388",
+      "release_date": "2022-05-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-138a",
+      "downloaded_at": "2026-12-23T15:07:35+00:00",
+      "text_sha256": "6565f1b177774b5655a01366c41125dfde594460da7bb90c0a2f413b0ef37b53",
+      "n_chars": 10065
+    },
+    {
+      "report_id": "aa22-138b",
+      "alert_code": "AA22-138B",
+      "title": "Threat Actors Chaining Unpatched VMware Vulnerabilities for Full System Control",
+      "release_date": "2022-05-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-138b",
+      "downloaded_at": "2026-12-23T15:07:37+00:00",
+      "text_sha256": "2b6e2e29c82fcd348f94e87fa7caf2366d0f8433fbfaea14b9fdea03bd043f92",
+      "n_chars": 24825
+    },
+    {
+      "report_id": "aa22-152a",
+      "alert_code": "AA22-152A",
+      "title": "Karakurt Data Extortion Group",
+      "release_date": "2022-06-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-152a",
+      "downloaded_at": "2026-12-23T15:07:39+00:00",
+      "text_sha256": "e987d0656fa983980b7df67cbe1a22fe94b5f791d430b128cbcdb479a29ae8fe",
+      "n_chars": 18934
+    },
+    {
+      "report_id": "aa22-158a",
+      "alert_code": "AA22-158A",
+      "title": "People’s Republic of China State-Sponsored Cyber Actors Exploit Network Providers and Devices",
+      "release_date": "2022-06-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-158a",
+      "downloaded_at": "2026-12-23T15:07:40+00:00",
+      "text_sha256": "bb6ba33be80cd2012986c606d68ac1769fcd8c08d3afc6605b840ea096612fba",
+      "n_chars": 39395
+    },
+    {
+      "report_id": "aa22-174a",
+      "alert_code": "AA22-174A",
+      "title": "Malicious Cyber Actors Continue to Exploit Log4Shell in VMware Horizon Systems",
+      "release_date": "2022-06-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-174a",
+      "downloaded_at": "2026-12-23T15:07:48+00:00",
+      "text_sha256": "affbe48257fc637c347545b12b9a3d6c8c6b05b11d8a32e6e2205aecc56582aa",
+      "n_chars": 19805
+    },
+    {
+      "report_id": "aa22-181a",
+      "alert_code": "AA22-181A",
+      "title": "#StopRansomware: MedusaLocker",
+      "release_date": "2022-06-30",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-181a",
+      "downloaded_at": "2026-12-23T15:07:51+00:00",
+      "text_sha256": "9ea3f30e1d7c60137c15c4e21ec16f1950b64e77d624a6053204b1a8cbd36508",
+      "n_chars": 16541
+    },
+    {
+      "report_id": "aa22-187a",
+      "alert_code": "AA22-187A",
+      "title": "North Korean State-Sponsored Cyber Actors Use Maui Ransomware to Target the Healthcare and Public Health Sector",
+      "release_date": "2022-07-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-187a",
+      "downloaded_at": "2026-12-23T15:07:55+00:00",
+      "text_sha256": "10c9e44b106d7aa85400b62745674dcb27f6e7db5feb6f9941363a234bd4c8f1",
+      "n_chars": 17238
+    },
+    {
+      "report_id": "aa22-216a",
+      "alert_code": "AA22-216A",
+      "title": "2021 Top Malware Strains",
+      "release_date": "2022-08-04",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-216a",
+      "downloaded_at": "2026-12-23T15:07:55+00:00",
+      "text_sha256": "099f2d2416136979bdc5bb3361bf43a3706377f1b8779afccccac430dc278745",
+      "n_chars": 39028
+    },
+    {
+      "report_id": "aa22-223a",
+      "alert_code": "AA22-223A",
+      "title": "#StopRansomware: Zeppelin Ransomware",
+      "release_date": "2022-08-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-223a",
+      "downloaded_at": "2026-12-23T15:08:00+00:00",
+      "text_sha256": "df479c69a0d8aeedaef95d574d85c1bc390c62e633683127b862bc58ea490544",
+      "n_chars": 19140
+    },
+    {
+      "report_id": "aa22-228a",
+      "alert_code": "AA22-228A",
+      "title": "Threat Actors Exploiting Multiple CVEs Against Zimbra Collaboration Suite",
+      "release_date": "2022-08-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-228a",
+      "downloaded_at": "2026-12-23T15:08:00+00:00",
+      "text_sha256": "d2e392b89a8deada5b7e623ddc17a0409d60935536b014e1dd0895a654909040",
+      "n_chars": 11982
+    },
+    {
+      "report_id": "aa22-249a",
+      "alert_code": "AA22-249A",
+      "title": "#StopRansomware: Vice Society",
+      "release_date": "2022-09-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-249a",
+      "downloaded_at": "2026-12-23T15:08:10+00:00",
+      "text_sha256": "1efc5bd048b392b9f2f3619b26825368b7dedcb75fa02639ed6b542915a763e1",
+      "n_chars": 18012
+    },
+    {
+      "report_id": "aa22-257a",
+      "alert_code": "AA22-257A",
+      "title": "Iranian Islamic Revolutionary Guard Corps-Affiliated Cyber Actors Exploiting Vulnerabilities for Data Extortion and Disk Encryption for Ransom Operations",
+      "release_date": "2022-09-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-257a",
+      "downloaded_at": "2026-12-23T15:08:10+00:00",
+      "text_sha256": "443a77df9a78df559ab365c84b1e2356def542af77cc6ad8d67e52d6c3734c19",
+      "n_chars": 29375
+    },
+    {
+      "report_id": "aa22-264a",
+      "alert_code": "AA22-264A",
+      "title": "Iranian State Actors Conduct Cyber Operations Against the Government of Albania",
+      "release_date": "2022-09-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+      "downloaded_at": "2026-12-23T15:08:19+00:00",
+      "text_sha256": "d8d71063bb3fcdd9b985e0ff6bd4f655cb9a956653dbcb07543ac8569d45e0d1",
+      "n_chars": 25611
+    },
+    {
+      "report_id": "aa22-265a",
+      "alert_code": "AA22-265A",
+      "title": "Control System Defense: Know the Opponent",
+      "release_date": "2022-09-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-265a",
+      "downloaded_at": "2026-12-23T15:08:22+00:00",
+      "text_sha256": "19e0fd716318e8ace05b2c2f2c1e66410ceebf995df560deb82a40a276dc015a",
+      "n_chars": 27607
+    },
+    {
+      "report_id": "aa22-277a",
+      "alert_code": "AA22-277A",
+      "title": "Impacket and Exfiltration Tool Used to Steal Sensitive Information from Defense Industrial Base Organization",
+      "release_date": "2022-10-04",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-277a",
+      "downloaded_at": "2026-12-23T15:08:22+00:00",
+      "text_sha256": "a4546bc7203daf7f59925da2d55c9a631e5b5ed4a2e533eef74e70c8ce44f3cb",
+      "n_chars": 33154
+    },
+    {
+      "report_id": "aa22-279a",
+      "alert_code": "AA22-279A",
+      "title": "Top CVEs Actively Exploited By People’s Republic of China State-Sponsored Cyber Actors",
+      "release_date": "2022-10-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-279a",
+      "downloaded_at": "2026-12-23T15:08:29+00:00",
+      "text_sha256": "f374ad32c31c18002ca637c84d26953b8bc5b98dc9e83479d9796505bb374266",
+      "n_chars": 22426
+    },
+    {
+      "report_id": "aa22-294a",
+      "alert_code": "AA22-294A",
+      "title": "#StopRansomware: Daixin Team",
+      "release_date": "2022-10-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-294a",
+      "downloaded_at": "2026-12-23T15:08:30+00:00",
+      "text_sha256": "29133d79692f440baf20ce338e2746828b6871bae179f38d82a8824af3eca4fc",
+      "n_chars": 17978
+    },
+    {
+      "report_id": "aa22-320a",
+      "alert_code": "AA22-320A",
+      "title": "Iranian Government-Sponsored APT Actors Compromise Federal Network, Deploy Crypto Miner, Credential Harvester",
+      "release_date": "2022-11-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-320a",
+      "downloaded_at": "2026-12-23T15:08:40+00:00",
+      "text_sha256": "045e5a6d9cd20bf496d668ef20e9f9b0c30fbf795ee95464b045aa43d2a0d0ad",
+      "n_chars": 25771
+    },
+    {
+      "report_id": "aa22-321a",
+      "alert_code": "AA22-321A",
+      "title": "#StopRansomware: Hive Ransomware",
+      "release_date": "2022-11-17",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-321a",
+      "downloaded_at": "2026-12-23T15:08:44+00:00",
+      "text_sha256": "6bcd754243857c443326eb1cc3676853f5e5241c8ba08ca359e162fd28b0da54",
+      "n_chars": 22588
+    },
+    {
+      "report_id": "aa22-335a",
+      "alert_code": "AA22-335A",
+      "title": "#StopRansomware: Cuba Ransomware",
+      "release_date": "2022-12-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-335a",
+      "downloaded_at": "2026-12-23T15:08:44+00:00",
+      "text_sha256": "287c46954f0072ea77db5f3ea70a82abb99ea87b2b2bf22d853188008c02406d",
+      "n_chars": 27496
+    },
+    {
+      "report_id": "aa23-025a",
+      "alert_code": "AA23-025A",
+      "title": "Protecting Against Malicious Use of Remote Monitoring and Management Software",
+      "release_date": "2023-01-25",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a",
+      "downloaded_at": "2026-12-23T15:08:45+00:00",
+      "text_sha256": "10e861ca09b85f5bfab6955fbd1376b361ca3a475b1df5061fb0fb984eed758c",
+      "n_chars": 12507
+    },
+    {
+      "report_id": "aa23-039a",
+      "alert_code": "AA23-039A",
+      "title": "ESXiArgs Ransomware Virtual Machine Recovery Guidance",
+      "release_date": "2023-02-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-039a",
+      "downloaded_at": "2026-12-23T15:08:47+00:00",
+      "text_sha256": "1f438a4d6b933b07e3a60b2510e28dca784b8cc634e3e9532ca697d34900a6b8",
+      "n_chars": 14542
+    },
+    {
+      "report_id": "aa23-040a",
+      "alert_code": "AA23-040A",
+      "title": "#StopRansomware: Ransomware Attacks on Critical Infrastructure Fund DPRK Malicious Cyber Activities",
+      "release_date": "2023-02-09",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-040a",
+      "downloaded_at": "2026-12-23T15:08:48+00:00",
+      "text_sha256": "27815f0b57ebf731c53243577f878a06fce080381d20919b8a212ef61a7ea2f1",
+      "n_chars": 33658
+    },
+    {
+      "report_id": "aa23-059a",
+      "alert_code": "AA23-059A",
+      "title": "CISA Red Team Shares Key Findings to Improve Monitoring and Hardening of Networks",
+      "release_date": "2023-02-28",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-059a",
+      "downloaded_at": "2026-12-23T15:08:50+00:00",
+      "text_sha256": "00d20fb1159730ab9ae13c88131d800886a7b291ef3079cdc2ae451e5d14dfe2",
+      "n_chars": 56092
+    },
+    {
+      "report_id": "aa23-061a",
+      "alert_code": "AA23-061A",
+      "title": "#StopRansomware: Blacksuit (Royal) Ransomware",
+      "release_date": "2023-03-02",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-061a",
+      "downloaded_at": "2026-12-23T15:08:51+00:00",
+      "text_sha256": "ed88e753925ae7db86ad541ef67965eb3a0296e25e43f18915680b772cab2667",
+      "n_chars": 48032
+    },
+    {
+      "report_id": "aa23-074a",
+      "alert_code": "AA23-074A",
+      "title": "Threat Actors Exploit Progress Telerik Vulnerabilities in Multiple U.S. Government IIS Servers",
+      "release_date": "2023-03-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-074a",
+      "downloaded_at": "2026-12-23T15:08:53+00:00",
+      "text_sha256": "e8db07fcf218fff67df9d4abb290182669e9611aa1465d7f0849199133ca4a49",
+      "n_chars": 43328
+    },
+    {
+      "report_id": "aa23-075a",
+      "alert_code": "AA23-075A",
+      "title": "#StopRansomware: LockBit 3.0",
+      "release_date": "2023-03-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-075a",
+      "downloaded_at": "2026-12-23T15:08:54+00:00",
+      "text_sha256": "5e3a322b74d45c331e5283b54ff09cd5b8e8d161123af35fd09326d0cd32e3a7",
+      "n_chars": 34160
+    },
+    {
+      "report_id": "aa23-129a",
+      "alert_code": "AA23-129A",
+      "title": "Hunting Russian Intelligence “Snake” Malware",
+      "release_date": "2023-05-09",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-129a",
+      "downloaded_at": "2026-12-23T15:08:56+00:00",
+      "text_sha256": "7fb5ba2981dd08424e75769c281e433534220db1d2c4206ed9d25eb45b8ab759",
+      "n_chars": 92901
+    },
+    {
+      "report_id": "aa23-131a",
+      "alert_code": "AA23-131A",
+      "title": "Malicious Actors Exploit CVE-2023-27350 in PaperCut MF and NG",
+      "release_date": "2023-05-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-131a",
+      "downloaded_at": "2026-12-23T15:09:07+00:00",
+      "text_sha256": "c90f0292e11ddbe1ac7daab23da8a0a0ad98d18a35f02850717093dee60aa99d",
+      "n_chars": 21527
+    },
+    {
+      "report_id": "aa23-136a",
+      "alert_code": "AA23-136A",
+      "title": "#StopRansomware: BianLian Ransomware Group",
+      "release_date": "2023-05-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-136a",
+      "downloaded_at": "2026-12-23T15:09:07+00:00",
+      "text_sha256": "8e72183514ae260287b391bac230f19baf09fc748b3c54093af203086afe9c83",
+      "n_chars": 48429
+    },
+    {
+      "report_id": "aa23-144a",
+      "alert_code": "AA23-144A",
+      "title": "People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection",
+      "release_date": "2023-05-24",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a",
+      "downloaded_at": "2026-12-23T15:09:08+00:00",
+      "text_sha256": "6db98c5c816daab9d962462ad1e11da3e20bf077060560b68b8dd20311c91b1a",
+      "n_chars": 39091
+    },
+    {
+      "report_id": "aa23-158a",
+      "alert_code": "AA23-158A",
+      "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability",
+      "release_date": "2023-06-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "downloaded_at": "2026-12-23T15:09:10+00:00",
+      "text_sha256": "8208832abaf3ce802e6b0befed98754e49486b5255f5e855e1b1fb1e3f83f308",
+      "n_chars": 36804
+    },
+    {
+      "report_id": "aa23-165a",
+      "alert_code": "AA23-165A",
+      "title": "Understanding Ransomware Threat Actors: LockBit",
+      "release_date": "2023-06-14",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+      "downloaded_at": "2026-12-23T15:09:11+00:00",
+      "text_sha256": "53698fe992afef99c3cd4a57c0d3cde22b0255394d0a47d265b900ca3af8b26a",
+      "n_chars": 51240
+    },
+    {
+      "report_id": "aa23-187a",
+      "alert_code": "AA23-187A",
+      "title": "Increased Truebot Activity Infects U.S. and Canada Based Networks",
+      "release_date": "2023-07-06",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-187a",
+      "downloaded_at": "2026-12-23T15:09:23+00:00",
+      "text_sha256": "214a4bc37e95ac32c5cca5792237a5c9b8f3b5ae568c0a436924d40da8725764",
+      "n_chars": 45953
+    },
+    {
+      "report_id": "aa23-193a",
+      "alert_code": "AA23-193A",
+      "title": "Enhanced Monitoring to Detect APT Activity Targeting Outlook Online",
+      "release_date": "2023-07-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-193a",
+      "downloaded_at": "2026-12-23T15:09:33+00:00",
+      "text_sha256": "c2df1cb82b158befce0d509560451c23667d85ff48deedfe93272a98e7f1407e",
+      "n_chars": 8826
+    },
+    {
+      "report_id": "aa23-201a",
+      "alert_code": "AA23-201A",
+      "title": "Threat Actors Exploiting Citrix CVE-2023-3519 to Implant Webshells",
+      "release_date": "2023-07-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-201a",
+      "downloaded_at": "2026-12-23T15:09:33+00:00",
+      "text_sha256": "c02593201e8ffcf6423fbc4691ebc0526bd8324bcfdaa0720b338d2f9a6ef6cb",
+      "n_chars": 28834
+    },
+    {
+      "report_id": "aa23-208a",
+      "alert_code": "AA23-208A",
+      "title": "Preventing Web Application Access Control Abuse",
+      "release_date": "2023-07-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-208a",
+      "downloaded_at": "2026-12-23T15:09:35+00:00",
+      "text_sha256": "73d525fecbeb09856d3707cf1b6400afa4661aeaec9587d022ac5c97ba455aff",
+      "n_chars": 20671
+    },
+    {
+      "report_id": "aa23-213a",
+      "alert_code": "AA23-213A",
+      "title": "Threat Actors Exploiting Ivanti EPMM Vulnerabilities",
+      "release_date": "2023-08-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-213a",
+      "downloaded_at": "2026-12-23T15:09:41+00:00",
+      "text_sha256": "edc109efdcc851c6b6f1f9e9d47eb0ed6845a035878e8049ff44167f50ab83e3",
+      "n_chars": 27811
+    },
+    {
+      "report_id": "aa23-215a",
+      "alert_code": "AA23-215A",
+      "title": "2022 Top Routinely Exploited Vulnerabilities",
+      "release_date": "2023-08-03",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a",
+      "downloaded_at": "2026-12-23T15:09:41+00:00",
+      "text_sha256": "05a53f44f8b6e5f918ff21cd0e642fe2e2e99b424573db2b2cc200187caca9b4",
+      "n_chars": 37343
+    },
+    {
+      "report_id": "aa23-242a",
+      "alert_code": "AA23-242A",
+      "title": "Identification and Disruption of QakBot Infrastructure",
+      "release_date": "2023-08-30",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-242a",
+      "downloaded_at": "2026-12-23T15:09:43+00:00",
+      "text_sha256": "4ebad207683ae16d954578dc261b170515c90fc4903d4b6f98c8592e8b78da91",
+      "n_chars": 18288
+    },
+    {
+      "report_id": "aa23-250a",
+      "alert_code": "AA23-250A",
+      "title": "Multiple Nation-State Threat Actors Exploit CVE-2022-47966 and CVE-2022-42475",
+      "release_date": "2023-09-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-250a",
+      "downloaded_at": "2026-12-23T15:09:44+00:00",
+      "text_sha256": "8e8b5aab417441a37dbd245536364358ccd8744e53794e3ed93393bb69403ee5",
+      "n_chars": 46215
+    },
+    {
+      "report_id": "aa23-263a",
+      "alert_code": "AA23-263A",
+      "title": "#StopRansomware: Snatch Ransomware",
+      "release_date": "2023-09-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-263a",
+      "downloaded_at": "2026-12-23T15:09:54+00:00",
+      "text_sha256": "ba0da2e45ce1aea082c18f3afff8c80acfdeaf9deb71d89c65c0edadca96958e",
+      "n_chars": 28808
+    },
+    {
+      "report_id": "aa23-270a",
+      "alert_code": "AA23-270A",
+      "title": "People's Republic of China-Linked Cyber Actors Hide in Router Firmware",
+      "release_date": "2023-09-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-270a",
+      "downloaded_at": "2026-12-23T15:09:54+00:00",
+      "text_sha256": "9c82d7541573bbe58a7e48d4c13406a172810ff03f4e2ffedf8e9eaac18156a0",
+      "n_chars": 19986
+    },
+    {
+      "report_id": "aa23-278a",
+      "alert_code": "AA23-278A",
+      "title": "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations",
+      "release_date": "2023-10-05",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a",
+      "downloaded_at": "2026-12-23T15:09:56+00:00",
+      "text_sha256": "aeee8c93db8b350f624033f16d2acf2117564482e61629ff564fcdfcd63e7fbb",
+      "n_chars": 76764
+    },
+    {
+      "report_id": "aa23-284a",
+      "alert_code": "AA23-284A",
+      "title": "#StopRansomware: AvosLocker Ransomware (Update)",
+      "release_date": "2023-10-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-284a",
+      "downloaded_at": "2026-12-23T15:09:57+00:00",
+      "text_sha256": "e0ffdba7b7942b6b59fe155c97b027f63b856cd9b449fc8c3c0d2af2e54f88fd",
+      "n_chars": 20330
+    },
+    {
+      "report_id": "aa23-289a",
+      "alert_code": "AA23-289A",
+      "title": "Threat Actors Exploit Atlassian Confluence CVE-2023-22515 for Initial Access to Networks",
+      "release_date": "2023-10-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-289a",
+      "downloaded_at": "2026-12-23T15:09:59+00:00",
+      "text_sha256": "a597ff6dd3ab76ba1c0c2594fe66a76b5256f39d141dbc5a4dfcc0c376cde9d9",
+      "n_chars": 11485
+    },
+    {
+      "report_id": "aa23-319a",
+      "alert_code": "AA23-319A",
+      "title": "#StopRansomware: Rhysida Ransomware",
+      "release_date": "2023-11-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a",
+      "downloaded_at": "2026-12-23T15:10:00+00:00",
+      "text_sha256": "8d0cf3a641db041700ed1939e838d0f933b9640fb540093969c6dd31ab08cffc",
+      "n_chars": 35914
+    },
+    {
+      "report_id": "aa23-320a",
+      "alert_code": "AA23-320A",
+      "title": "Scattered Spider",
+      "release_date": "2023-11-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "downloaded_at": "2026-12-23T15:10:02+00:00",
+      "text_sha256": "f95a40976a62951cbc665193dcefa32c2dae3119d34323cd3ea58e61120ede84",
+      "n_chars": 35902
+    },
+    {
+      "report_id": "aa23-325a",
+      "alert_code": "AA23-325A",
+      "title": "#StopRansomware: LockBit 3.0 Ransomware Affiliates Exploit CVE 2023-4966 Citrix Bleed Vulnerability",
+      "release_date": "2023-11-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
+      "downloaded_at": "2026-12-23T15:10:03+00:00",
+      "text_sha256": "730dc467af8e3b9e2d88cae62911dc55e1819b3a556a63145b752f3caca03836",
+      "n_chars": 36015
+    },
+    {
+      "report_id": "aa23-335a",
+      "alert_code": "AA23-335A",
+      "title": "IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities",
+      "release_date": "2023-12-01",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a",
+      "downloaded_at": "2026-12-23T15:10:05+00:00",
+      "text_sha256": "8193dd3bb5edca2f615d5e8c29f93f55269197354847163ac2eb1e9a28c36f56",
+      "n_chars": 26693
+    },
+    {
+      "report_id": "aa23-339a",
+      "alert_code": "AA23-339A",
+      "title": "Threat Actors Exploit Adobe ColdFusion CVE-2023-26360 for Initial Access to Government Servers",
+      "release_date": "2023-12-05",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-339a",
+      "downloaded_at": "2026-12-23T15:10:06+00:00",
+      "text_sha256": "861abc020b44c86b10aa7d5b67a4fa6286d28dcfff2669609199bf028bc2d540",
+      "n_chars": 24029
+    },
+    {
+      "report_id": "aa23-341a",
+      "alert_code": "AA23-341A",
+      "title": "Russian FSB Cyber Actor Star Blizzard Continues Worldwide Spearphishing Campaigns",
+      "release_date": "2023-12-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-341a",
+      "downloaded_at": "2026-12-23T15:10:15+00:00",
+      "text_sha256": "98ce675d03e0c33727cadcb6e3114259334e3c948e71b697e53e5d143fceaee4",
+      "n_chars": 11459
+    },
+    {
+      "report_id": "aa23-347a",
+      "alert_code": "AA23-347A",
+      "title": "Russian Foreign Intelligence Service (SVR) Exploiting JetBrains TeamCity CVE Globally",
+      "release_date": "2023-12-13",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-347a",
+      "downloaded_at": "2026-12-23T15:10:16+00:00",
+      "text_sha256": "b2914eb01e2b179f06319bfd4af47594b55f64d1480b10b3c4a7e59dfe2b180c",
+      "n_chars": 47764
+    },
+    {
+      "report_id": "aa23-349a",
+      "alert_code": "AA23-349A",
+      "title": "Enhancing Cyber Resilience: Insights from the CISA Healthcare and Public Health Sector Risk and Vulnerability Assessment",
+      "release_date": "2023-12-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-349a",
+      "downloaded_at": "2026-12-23T15:10:19+00:00",
+      "text_sha256": "4558a6ba34e86846bde1ed21fc967fb84d50ce6efc2077c0460894fcffd4c87d",
+      "n_chars": 53387
+    },
+    {
+      "report_id": "aa23-352a",
+      "alert_code": "AA23-352A",
+      "title": "#StopRansomware: Play Ransomware",
+      "release_date": "2023-12-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a",
+      "downloaded_at": "2026-12-23T15:10:19+00:00",
+      "text_sha256": "030fa06c20bf4bebc7944bbaf7f124c48cbde2a74e7eb973c0a2467b6e856678",
+      "n_chars": 34616
+    },
+    {
+      "report_id": "aa23-353a",
+      "alert_code": "AA23-353A",
+      "title": "#StopRansomware: ALPHV Blackcat",
+      "release_date": "2023-12-19",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a",
+      "downloaded_at": "2026-12-23T15:10:20+00:00",
+      "text_sha256": "a6a2406d323b788a3e5007f2c5d0751a29fdfd3747ac4806ae29b50d2c3fc633",
+      "n_chars": 18028
+    },
+    {
+      "report_id": "aa24-016a",
+      "alert_code": "AA24-016A",
+      "title": "Known Indicators of Compromise Associated with Androxgh0st Malware",
+      "release_date": "2024-01-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-016a",
+      "downloaded_at": "2026-12-23T15:10:22+00:00",
+      "text_sha256": "1b98eed9d9c29687dbecdd416d1c2f39aa2ee0ef518c9a2d145ef2532fc5920c",
+      "n_chars": 23104
+    },
+    {
+      "report_id": "aa24-038a",
+      "alert_code": "AA24-038A",
+      "title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure",
+      "release_date": "2024-02-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "downloaded_at": "2026-12-23T15:10:23+00:00",
+      "text_sha256": "6b879df5dcf4831547eb1c73c0309c7dcb430e34f9eb38f1b4a625ce1ea4a728",
+      "n_chars": 92158
+    },
+    {
+      "report_id": "aa24-046a",
+      "alert_code": "AA24-046A",
+      "title": "Threat Actor Leverages Compromised Account of Former Employee to Access State Government Organization",
+      "release_date": "2024-02-15",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-046a",
+      "downloaded_at": "2026-12-23T15:10:25+00:00",
+      "text_sha256": "889c1ccded13552a0b2a355ee7ed69998216fbe67ed5d7219f32a2784e9822ea",
+      "n_chars": 22904
+    },
+    {
+      "report_id": "aa24-057a",
+      "alert_code": "AA24-057A",
+      "title": "SVR Cyber Actors Adapt Tactics for Initial Cloud Access",
+      "release_date": "2024-02-26",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-057a",
+      "downloaded_at": "2026-12-23T15:10:26+00:00",
+      "text_sha256": "0c2bffa65aa5e737318728105496ba8be78273ee0af13a4e1ffe5a1e75b513af",
+      "n_chars": 11344
+    },
+    {
+      "report_id": "aa24-060a",
+      "alert_code": "AA24-060A",
+      "title": "#StopRansomware: Phobos Ransomware",
+      "release_date": "2024-02-29",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060a",
+      "downloaded_at": "2026-12-23T15:10:28+00:00",
+      "text_sha256": "06d57bce1088683ebeef1b28480b43beb75345ed8410a4dc7c8c48bc3e478726",
+      "n_chars": 34337
+    },
+    {
+      "report_id": "aa24-060b",
+      "alert_code": "AA24-060B",
+      "title": "Threat Actors Exploit Multiple Vulnerabilities in Ivanti Connect Secure and Policy Secure Gateways",
+      "release_date": "2024-02-29",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060b",
+      "downloaded_at": "2026-12-23T15:10:29+00:00",
+      "text_sha256": "d3088f609a318a7b2a0ef9af57cf033ca9061e2a7b75c009f1364fe3b8ec23ba",
+      "n_chars": 38015
+    },
+    {
+      "report_id": "aa24-109a",
+      "alert_code": "AA24-109A",
+      "title": "#StopRansomware: Akira Ransomware",
+      "release_date": "2024-04-18",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a",
+      "downloaded_at": "2026-12-23T15:10:31+00:00",
+      "text_sha256": "88086dec19590abb7d61e70b5bf6364fed383c9b40e280668c2449320a5f8eef",
+      "n_chars": 56083
+    },
+    {
+      "report_id": "aa24-131a",
+      "alert_code": "AA24-131A",
+      "title": "#StopRansomware: Black Basta",
+      "release_date": "2024-05-10",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a",
+      "downloaded_at": "2026-12-23T15:10:32+00:00",
+      "text_sha256": "3a0ba7d2fd6c7a3781b9016e9687a82c1964f239f6c32da8e2793073865254e0",
+      "n_chars": 26480
+    },
+    {
+      "report_id": "aa24-190a",
+      "alert_code": "AA24-190A",
+      "title": "People’s Republic of China (PRC) Ministry of State Security APT40 Tradecraft in Action",
+      "release_date": "2024-07-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-190a",
+      "downloaded_at": "2026-12-23T15:10:34+00:00",
+      "text_sha256": "45f9aa1ead40f2891ada1249b5bd2b7067aaa7c4301184a8c90a88092f9a041e",
+      "n_chars": 54995
+    },
+    {
+      "report_id": "aa24-193a",
+      "alert_code": "AA24-193A",
+      "title": "CISA Red Team’s Operations Against a Federal Civilian Executive Branch Organization Highlights the Necessity of Defense-in-Depth",
+      "release_date": "2024-07-11",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a",
+      "downloaded_at": "2026-12-23T15:10:45+00:00",
+      "text_sha256": "43d5a25f45860abc2fc6797106321593dd21604bbf8529fbbfe8a7ccf45a599c",
+      "n_chars": 59006
+    },
+    {
+      "report_id": "aa24-207a",
+      "alert_code": "AA24-207A",
+      "title": "North Korea Cyber Group Conducts Global Espionage Campaign to Advance Regime’s Military and Nuclear Programs",
+      "release_date": "2024-07-25",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-207a",
+      "downloaded_at": "2026-12-23T15:10:54+00:00",
+      "text_sha256": "ccd74d0b4ee84f4a2265da072ae3fe017c2e4240ee3639ace7f2d2f762253b91",
+      "n_chars": 54190
+    },
+    {
+      "report_id": "aa24-241a",
+      "alert_code": "AA24-241A",
+      "title": "Iran-based Cyber Actors Enabling Ransomware Attacks on US Organizations",
+      "release_date": "2024-08-28",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-241a",
+      "downloaded_at": "2026-12-23T15:10:54+00:00",
+      "text_sha256": "504c8203f03ad98d75c032cb3deb97c7d9622ed6bc6be4fdb9cc3bfcb15d42bc",
+      "n_chars": 28067
+    },
+    {
+      "report_id": "aa24-242a",
+      "alert_code": "AA24-242A",
+      "title": "#StopRansomware: RansomHub Ransomware",
+      "release_date": "2024-08-29",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-242a",
+      "downloaded_at": "2026-12-23T15:10:56+00:00",
+      "text_sha256": "8d9a297c099b2daf6ac07b17f1f6d55251d506465e9c81a4ffb62193667a607a",
+      "n_chars": 37005
+    },
+    {
+      "report_id": "aa24-249a",
+      "alert_code": "AA24-249A",
+      "title": "Russian Military Cyber Actors Target US and Global Critical Infrastructure",
+      "release_date": "2024-09-05",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a",
+      "downloaded_at": "2026-12-23T15:10:57+00:00",
+      "text_sha256": "a97e9f28b846dc55cfffea54f5e2b34d1e5180fd592ebb67851887a48d472ff7",
+      "n_chars": 62574
+    },
+    {
+      "report_id": "aa24-290a",
+      "alert_code": "AA24-290A",
+      "title": "Iranian Cyber Actors’ Brute Force and Credential Access Activity Compromises Critical Infrastructure Organizations",
+      "release_date": "2024-10-16",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-290a",
+      "downloaded_at": "2026-12-23T15:10:59+00:00",
+      "text_sha256": "713dda60191e17067e59122d2243e44df849e059b034f2024fe9bea0a05bbed2",
+      "n_chars": 24361
+    },
+    {
+      "report_id": "aa24-317a",
+      "alert_code": "AA24-317A",
+      "title": "2023 Top Routinely Exploited Vulnerabilities",
+      "release_date": "2024-11-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-317a",
+      "downloaded_at": "2026-12-23T15:11:01+00:00",
+      "text_sha256": "eb5596ad52de2234826f5e270da64428d8a5ea97187ff6445cf1e6755c7aa13f",
+      "n_chars": 41211
+    },
+    {
+      "report_id": "aa24-326a",
+      "alert_code": "AA24-326A",
+      "title": "Enhancing Cyber Resilience: Insights from CISA Red Team Assessment of a US Critical Infrastructure Sector Organization",
+      "release_date": "2024-11-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-326a",
+      "downloaded_at": "2026-12-23T15:11:02+00:00",
+      "text_sha256": "0c20562a0b8e8908ccc5370935aede05a25adb5415674fc32c4c1e018621dd5d",
+      "n_chars": 70925
+    },
+    {
+      "report_id": "aa25-022a",
+      "alert_code": "AA25-022A",
+      "title": "Threat Actors Chained Vulnerabilities in Ivanti Cloud Service Applications",
+      "release_date": "2025-01-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-022a",
+      "downloaded_at": "2026-12-23T15:11:08+00:00",
+      "text_sha256": "df729b23e7976d99de7195bc31ea1b59cb36c5aedbf91b5e38bd85a75d1d909b",
+      "n_chars": 53621
+    },
+    {
+      "report_id": "aa25-050a",
+      "alert_code": "AA25-050A",
+      "title": "#StopRansomware: Ghost (Cring) Ransomware",
+      "release_date": "2025-02-19",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a",
+      "downloaded_at": "2026-12-23T15:11:13+00:00",
+      "text_sha256": "a7b78e894172937e03bf0b7bae40304aca128fa86305d63e3defb4cd299b4ca4",
+      "n_chars": 25944
+    },
+    {
+      "report_id": "aa25-071a",
+      "alert_code": "AA25-071A",
+      "title": "#StopRansomware: Medusa Ransomware",
+      "release_date": "2025-03-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-071a",
+      "downloaded_at": "2026-12-23T15:11:14+00:00",
+      "text_sha256": "222035451ae3a065e566c3baafa188ce4539d052a7294390b6b8e7f52b8f2223",
+      "n_chars": 49556
+    },
+    {
+      "report_id": "aa25-093a",
+      "alert_code": "AA25-093A",
+      "title": "Fast Flux: A National Security Threat",
+      "release_date": "2025-04-03",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-093a",
+      "downloaded_at": "2026-12-23T15:11:15+00:00",
+      "text_sha256": "27e6f8cf2b2636a78c294a79be983d06bfbe1dfffd48e9e4c375db5a4bdfca04",
+      "n_chars": 19308
+    },
+    {
+      "report_id": "aa25-141a",
+      "alert_code": "AA25-141A",
+      "title": "Russian GRU Targeting Western Logistics Entities and Technology Companies",
+      "release_date": "2025-05-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a",
+      "downloaded_at": "2026-12-23T15:11:17+00:00",
+      "text_sha256": "8c2290c2a8c80b12c6890477ecde1900ec84762953ca7ff0f02cc51fc080ce2e",
+      "n_chars": 59049
+    },
+    {
+      "report_id": "aa25-141b",
+      "alert_code": "AA25-141B",
+      "title": "Threat Actors Deploy LummaC2 Malware to Exfiltrate Sensitive Data from Organizations",
+      "release_date": "2025-05-21",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b",
+      "downloaded_at": "2026-12-23T15:11:22+00:00",
+      "text_sha256": "5f8ce1d4f945430ee1799900abf1f063ea533b5f66c136aca304afe8681b8b1d",
+      "n_chars": 21423
+    },
+    {
+      "report_id": "aa25-163a",
+      "alert_code": "AA25-163A",
+      "title": "Ransomware Actors Exploit Unpatched SimpleHelp Remote Monitoring and Management to Compromise Utility Billing Software Provider",
+      "release_date": "2025-06-12",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-163a",
+      "downloaded_at": "2026-12-23T15:11:28+00:00",
+      "text_sha256": "eb0bff6d6c7ffce6cd32cda06e6d9769296c56bd7640acd22f83a538a570beed",
+      "n_chars": 10475
+    },
+    {
+      "report_id": "aa25-203a",
+      "alert_code": "aa25-203a",
+      "title": "#StopRansomware: Interlock",
+      "release_date": "2025-07-22",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a",
+      "downloaded_at": "2026-12-23T15:11:29+00:00",
+      "text_sha256": "1e35554e73f9bc79efed2a04173c800394cc34c55265ed3df36bef3f287c0173",
+      "n_chars": 38856
+    },
+    {
+      "report_id": "aa25-212a",
+      "alert_code": "AA25-212A",
+      "title": "CISA and USCG Identify Areas for Cyber Hygiene Improvement After Conducting Proactive Threat Hunt at US Critical Infrastructure Organization",
+      "release_date": "2025-07-31",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-212a",
+      "downloaded_at": "2026-12-23T15:11:30+00:00",
+      "text_sha256": "6c441983e63a3233e7cf890bb9021c648f013f36f909d27633792ca9f70995da",
+      "n_chars": 47146
+    },
+    {
+      "report_id": "aa25-239a",
+      "alert_code": "AA25-239A",
+      "title": "Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System",
+      "release_date": "2025-08-27",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+      "downloaded_at": "2026-12-23T15:11:32+00:00",
+      "text_sha256": "558b8f5aa9ab65d035ecbaf5c7652066f3ae9835379d45684a8a285575ec964c",
+      "n_chars": 69922
+    },
+    {
+      "report_id": "aa25-266a",
+      "alert_code": "AA25-266A",
+      "title": "CISA Shares Lessons Learned from an Incident Response Engagement",
+      "release_date": "2025-09-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-266a",
+      "downloaded_at": "2026-12-23T15:11:33+00:00",
+      "text_sha256": "cda56d1d91de3c87a9327eaaa770079555d8b9c7fa587fbc34267e09d8ac7664",
+      "n_chars": 30772
+    },
+    {
+      "report_id": "aa25-343a",
+      "alert_code": "AA25-343A",
+      "title": "Pro-Russia Hacktivists Conduct Opportunistic Attacks Against US and Global Critical Infrastructure",
+      "release_date": "2025-12-09",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-343a",
+      "downloaded_at": "2026-12-23T15:11:35+00:00",
+      "text_sha256": "3a90236368fcd97a8a1279953c8b242f522ff78a67d5d7b6f51ed883c0212a2c",
+      "n_chars": 37488
+    },
+    {
+      "report_id": "aa26-097a",
+      "alert_code": "AA26-097A",
+      "title": "Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
+      "release_date": "2026-04-07",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "downloaded_at": "2026-12-23T15:11:36+00:00",
+      "text_sha256": "0d5f72edcf5159ef062fa7e3238635e6aed1a31d186c27292852174dd3827241",
+      "n_chars": 31271
+    },
+    {
+      "report_id": "aa26-113a",
+      "alert_code": "AA26-113A",
+      "title": "Defending Against China-Nexus Covert Networks of Compromised Devices",
+      "release_date": "2026-04-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-113a",
+      "downloaded_at": "2026-12-23T15:11:38+00:00",
+      "text_sha256": "6fd1057858599009fa46beac967e09623902a4d8e5a0dedf2aeec4092668b82f",
+      "n_chars": 15068
+    },
+    {
+      "report_id": "aa26-194a",
+      "alert_code": "AA26-194A",
+      "title": "Improve Router Hygiene to Protect Against Russian State-Sponsored Targeting",
+      "release_date": "2026-07-13",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-194a",
+      "downloaded_at": "2026-12-23T15:11:39+00:00",
+      "text_sha256": "116501dff46e2a1910a8626b634a3720e7575e58bdaba48b56c07913fd73b70b",
+      "n_chars": 17766
+    },
+    {
+      "report_id": "aa26-204a",
+      "alert_code": "AA26-204A",
+      "title": "Russian State-Supported Cyber Actors Conduct Phishing Campaign Targeting Users of Zimbra Collaboration Suite",
+      "release_date": "2026-07-23",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-204a",
+      "downloaded_at": "2026-12-23T15:11:41+00:00",
+      "text_sha256": "c42aa51f90614382d35f639b1e3f364eb13a3a85823b7d4e8aee77584e0b4f5c",
+      "n_chars": 59025
+    },
+    {
+      "report_id": "aa26-222a",
+      "alert_code": "AA26-222A",
+      "title": "#StopRansomware: Gunra Ransomware",
+      "release_date": "2026-08-10",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a",
+      "downloaded_at": "2026-12-23T15:11:42+00:00",
+      "text_sha256": "d16c68c9ca79f05983fdb98261dfa5c9f6f8b0a555967c8b4e6c83d845b70941",
+      "n_chars": 42015
+    },
+    {
+      "report_id": "aa26-231a",
+      "alert_code": "AA26-231A",
+      "title": "Defending Against an Active Threat to Siemens S7 Series PLCs",
+      "release_date": "2026-08-19",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a",
+      "downloaded_at": "2026-12-23T15:11:44+00:00",
+      "text_sha256": "fae04c08250fce9fe66fbb762c58d8c501058c6c2cc22c4ef19be4a67365a144",
+      "n_chars": 19264
+    },
+    {
+      "report_id": "aa26-237a",
+      "alert_code": "AA26-237A",
+      "title": "A Tale of Two SOCs: Insights From Two Red Team Assessments",
+      "release_date": "2026-08-25",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a",
+      "downloaded_at": "2026-12-23T15:11:45+00:00",
+      "text_sha256": "43cecf4bce9f7bd507efa666b22a02da85d91ce6131484cd90b2e64655a29a1a",
+      "n_chars": 53289
+    },
+    {
+      "report_id": "aa26-251a",
+      "alert_code": "AA26-251A",
+      "title": "China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies",
+      "release_date": "2026-09-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a",
+      "downloaded_at": "2026-12-23T15:11:47+00:00",
+      "text_sha256": "17a749b8ac692c8a8242bb75d4df0738f3848ea4e8e7893e0660378cc5dafd2a",
+      "n_chars": 29361
+    },
+    {
+      "report_id": "aa26-281a",
+      "alert_code": "AA26-281A",
+      "title": "Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data",
+      "release_date": "2026-10-08",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
+      "downloaded_at": "2026-12-23T15:11:48+00:00",
+      "text_sha256": "487886e1cc56394be386046f86fd07c9492e7495bbdc95aaeedf4a92aae67978",
+      "n_chars": 75801
+    },
+    {
+      "report_id": "aa26-293a",
+      "alert_code": "AA26-293A",
+      "title": "#StopRansomware: SafePay Ransomware",
+      "release_date": "2026-10-20",
+      "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
+      "downloaded_at": "2026-12-23T15:11:50+00:00",
+      "text_sha256": "5fba2e015a4871c19163a91ba819ca178a704581df65820effd4697b96f7c027",
+      "n_chars": 36986
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Validator rules, version 1: the baseline rule set (no generic-name filter,
+# strict verbatim evidence). Kept for the Reprocessing experiment, which ingests
+# with v1 and then replays with v2 (validator-rules.yaml).
+# Select with RULES_FILE=validator-rules.v1.yaml in .env.
+version: "1"
+
+entity_types: [ThreatActor, Malware, Tool, Vulnerability, Technique, Campaign]
+
+# allowed (subject type -> object type) per relation; keep in sync with common/prompt.py
+relations:
+  USES:
+    - {subject: [ThreatActor, Campaign], object: [Malware, Tool, Technique]}
+    - {subject: [Malware, Tool], object: [Technique]}
+  EXPLOITS:
+    - {subject: [ThreatActor, Campaign, Malware], object: [Vulnerability]}
+  ATTRIBUTED_TO:
+    - {subject: [Campaign, Malware], object: [ThreatActor]}
+  ALIAS_OF:
+    - {subject: [ThreatActor], object: [ThreatActor]}
+    - {subject: [Malware], object: [Malware]}
+
+# evidence quote must appear in the chunk (after whitespace normalisation)
+evidence:
+  verbatim: true
+  case_sensitive: true
+
+min_confidence: 0.0
+
+# entity types whose names must resolve to an ATT&CK entry (others keep the raw name);
+# e.g. add ThreatActor here for a stricter rule set in the Reprocessing experiment
+require_attack_match: [Technique]
+
+max_name_length: 100
